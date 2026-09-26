@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DineIQ Analytics | Restaurant Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#080b14; --bg2:#0d1220; --panel:#111729; --panel2:#161d33; --border:#212a45;
+  --text:#e9edf7; --muted:#8892b0; --muted2:#5b6580;
+  --blue:#3b82f6; --blue-d:#1d4ed8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+  --purple:#a855f7; --teal:#06b6d4; --pink:#ec4899;
+  --grad1:linear-gradient(135deg,#3b82f6,#8b5cf6);
+  --grad2:linear-gradient(135deg,#06b6d4,#3b82f6);
+  --radius:16px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  font-family:'Inter',sans-serif; background:var(--bg); color:var(--text);
+  min-height:100vh; overflow-x:hidden;
+}
+h1,h2,h3,h4,.brand,.logo-text{font-family:'Sora',sans-serif;}
+::-webkit-scrollbar{width:8px; height:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#2a3355; border-radius:10px;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+
+/* ---------------- LOGIN PAGE ---------------- */
+#loginPage{
+  min-height:100vh; display:flex; align-items:stretch; justify-content:center;
+  background:radial-gradient(circle at 20% 20%, #131a30 0%, #080b14 55%);
+}
+.login-wrap{display:flex; width:100%; max-width:1200px; margin:auto; border-radius:24px; overflow:hidden; box-shadow:var(--shadow); min-height:640px;}
+.login-left{
+  flex:1.1; background:linear-gradient(160deg,#0f1730 0%, #1a1040 60%, #08101f 100%);
+  padding:56px; position:relative; display:flex; flex-direction:column; justify-content:space-between;
+  border-right:1px solid var(--border);
+}
+.login-left::before{
+  content:""; position:absolute; inset:0; opacity:.5;
+  background:
+   radial-gradient(circle at 80% 10%, rgba(59,130,246,.25), transparent 40%),
+   radial-gradient(circle at 10% 80%, rgba(168,85,247,.25), transparent 40%);
+}
+.brand-row{display:flex; align-items:center; gap:12px; position:relative; z-index:1;}
+.brand-icon{
+  width:46px; height:46px; border-radius:12px; background:var(--grad1);
+  display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 8px 20px rgba(59,130,246,.4);
+}
+.brand-text{font-size:22px; font-weight:800; letter-spacing:.5px;}
+.brand-text span{background:var(--grad2); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.login-hero{position:relative; z-index:1; margin-top:40px;}
+.login-hero h1{font-size:38px; font-weight:800; line-height:1.25; margin-bottom:16px;}
+.login-hero h1 em{font-style:normal; background:var(--grad2); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.login-hero p{color:var(--muted); font-size:15px; max-width:440px; line-height:1.7;}
+.feature-list{margin-top:34px; display:flex; flex-direction:column; gap:16px; position:relative; z-index:1;}
+.feature-item{display:flex; gap:14px; align-items:flex-start;}
+.feature-item .ico{width:36px; height:36px; border-radius:10px; background:#ffffff10; display:flex; align-items:center; justify-content:center; color:var(--teal); flex:none;}
+.feature-item h4{font-size:14.5px; font-weight:700;}
+.feature-item p{font-size:12.5px; color:var(--muted); margin-top:2px;}
+.login-stats{display:flex; gap:26px; position:relative; z-index:1; margin-top:36px; flex-wrap:wrap;}
+.login-stats div b{display:block; font-size:22px; font-weight:800;}
+.login-stats div span{font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px;}
+
+.login-right{
+  flex:1; background:var(--panel); padding:56px 56px; display:flex; flex-direction:column; justify-content:center;
+}
+.login-right h2{font-size:26px; font-weight:800; margin-bottom:6px;}
+.login-right p.sub{color:var(--muted); font-size:13.5px; margin-bottom:30px;}
+.field{margin-bottom:18px;}
+.field label{font-size:12.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; display:block;}
+.field .input-wrap{position:relative;}
+.field input, .field select{
+  width:100%; padding:13px 14px 13px 42px; border-radius:10px; border:1px solid var(--border);
+  background:var(--bg2); color:var(--text); font-size:14px; outline:none; transition:.2s;
+}
+.field select{padding-left:14px; appearance:none;}
+.field input:focus, .field select:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(59,130,246,.15);}
+.field .input-wrap i{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted2);}
+.row-between{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; font-size:13px; color:var(--muted);}
+.chk{display:flex; align-items:center; gap:8px;}
+.btn{
+  border:none; border-radius:10px; padding:13px 20px; font-weight:700; font-size:14.5px;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:.2s;
+}
+.btn-primary{background:var(--grad1); color:#fff; width:100%; box-shadow:0 10px 25px rgba(59,130,246,.35);}
+.btn-primary:hover{filter:brightness(1.1); transform:translateY(-1px);}
+.btn-ghost{background:transparent; border:1px solid var(--border); color:var(--text);}
+.btn-ghost:hover{background:var(--panel2);}
+.demo-box{margin-top:24px; background:var(--bg2); border:1px dashed var(--border); border-radius:12px; padding:14px 16px; font-size:12.5px; color:var(--muted);}
+.demo-box b{color:var(--text);}
+.divider{display:flex; align-items:center; gap:12px; margin:26px 0; color:var(--muted2); font-size:12px;}
+.divider::before, .divider::after{content:""; flex:1; height:1px; background:var(--border);}
+
+/* ---------------- APP SHELL ---------------- */
+#appShell{display:flex; min-height:100vh;}
+.sidebar{
+  width:270px; background:var(--panel); border-right:1px solid var(--border);
+  display:flex; flex-direction:column; position:sticky; top:0; height:100vh; flex:none; z-index:50;
+  transition:.25s;
+}
+.sidebar.collapsed{width:82px;}
+.sidebar-header{padding:22px 20px; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--border);}
+.sidebar.collapsed .brand-text, .sidebar.collapsed .nav-label, .sidebar.collapsed .sec-title{display:none;}
+.nav-scroll{flex:1; overflow-y:auto; padding:18px 14px;}
+.sec-title{font-size:10.5px; text-transform:uppercase; letter-spacing:1.2px; color:var(--muted2); font-weight:700; margin:18px 10px 8px;}
+.nav-item{
+  display:flex; align-items:center; gap:13px; padding:11px 12px; border-radius:10px; color:var(--muted);
+  font-size:13.8px; font-weight:600; margin-bottom:3px; cursor:pointer; position:relative; transition:.15s;
+}
+.nav-item i{width:18px; text-align:center; font-size:15px;}
+.nav-item:hover{background:var(--panel2); color:var(--text);}
+.nav-item.active{background:linear-gradient(90deg, rgba(59,130,246,.18), rgba(139,92,246,.05)); color:#fff;}
+.nav-item.active::before{content:""; position:absolute; left:-14px; top:8px; bottom:8px; width:4px; border-radius:4px; background:var(--grad1);}
+.nav-badge{margin-left:auto; background:var(--red); color:#fff; font-size:10px; font-weight:800; padding:2px 7px; border-radius:20px;}
+.sidebar-footer{padding:16px; border-top:1px solid var(--border);}
+.user-mini{display:flex; align-items:center; gap:10px; padding:8px; border-radius:10px;}
+.avatar{width:38px; height:38px; border-radius:50%; background:var(--grad2); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; flex:none;}
+.user-mini .um-name{font-size:13px; font-weight:700;}
+.user-mini .um-role{font-size:11px; color:var(--muted);}
+
+.main{flex:1; min-width:0; display:flex; flex-direction:column; height:100vh; overflow:hidden;}
+.topbar{
+  height:70px; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;
+  padding:0 26px; flex:none; background:rgba(13,18,32,.7); backdrop-filter:blur(10px); position:sticky; top:0; z-index:40;
+}
+.topbar-left{display:flex; align-items:center; gap:16px;}
+.hamburger{width:38px; height:38px; border-radius:10px; background:var(--panel2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text);}
+.page-title-mini{font-size:18px; font-weight:800;}
+.page-crumb{font-size:11.5px; color:var(--muted2);}
+.topbar-search{
+  display:flex; align-items:center; gap:8px; background:var(--panel2); border:1px solid var(--border); border-radius:10px;
+  padding:9px 14px; width:280px; color:var(--muted);
+}
+.topbar-search input{background:transparent; border:none; outline:none; color:var(--text); font-size:13px; width:100%;}
+.topbar-right{display:flex; align-items:center; gap:14px;}
+.date-chip{display:flex; align-items:center; gap:8px; background:var(--panel2); border:1px solid var(--border); padding:9px 14px; border-radius:10px; font-size:12.5px; font-weight:600; color:var(--muted);}
+.icon-btn{width:40px; height:40px; border-radius:10px; background:var(--panel2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text); position:relative;}
+.icon-btn .dot{position:absolute; top:8px; right:8px; width:8px; height:8px; border-radius:50%; background:var(--red); border:2px solid var(--panel2);}
+.content{flex:1; overflow-y:auto; padding:26px 30px 60px;}
+
+.page{display:none; animation:fadeIn .35s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+.page-header{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:22px; flex-wrap:wrap; gap:14px;}
+.page-header h1{font-size:25px; font-weight:800;}
+.page-header p{color:var(--muted); font-size:13.5px; margin-top:4px;}
+.header-actions{display:flex; gap:10px; flex-wrap:wrap;}
+
+.filter-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px;}
+.filter-bar select, .filter-bar input{
+  background:var(--panel); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:10px; font-size:13px; outline:none;
+}
+
+/* KPI Cards */
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:22px;}
+.kpi-card{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:20px;
+  position:relative; overflow:hidden; transition:.2s;
+}
+.kpi-card:hover{transform:translateY(-3px); border-color:#33406b;}
+.kpi-top{display:flex; justify-content:space-between; align-items:flex-start;}
+.kpi-icon{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:17px;}
+.kpi-label{font-size:12px; color:var(--muted); font-weight:600; margin-top:14px;}
+.kpi-value{font-size:25px; font-weight:800; margin-top:4px;}
+.kpi-delta{font-size:12px; font-weight:700; margin-top:8px; display:inline-flex; align-items:center; gap:4px;}
+.up{color:var(--green);} .down{color:var(--red);}
+.bg-blue{background:rgba(59,130,246,.15); color:var(--blue);}
+.bg-green{background:rgba(34,197,94,.15); color:var(--green);}
+.bg-amber{background:rgba(245,158,11,.15); color:var(--amber);}
+.bg-red{background:rgba(239,68,68,.15); color:var(--red);}
+.bg-purple{background:rgba(168,85,247,.15); color:var(--purple);}
+.bg-teal{background:rgba(6,182,212,.15); color:var(--teal);}
+.bg-pink{background:rgba(236,72,153,.15); color:var(--pink);}
+
+/* Grid layout helpers */
+.grid-2{display:grid; grid-template-columns:2fr 1fr; gap:18px; margin-bottom:18px;}
+.grid-2-r{display:grid; grid-template-columns:1fr 2fr; gap:18px; margin-bottom:18px;}
+.grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:18px;}
+.grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:18px;}
+.grid-half{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:18px;}
+@media(max-width:1100px){.grid-2,.grid-2-r,.grid-3,.grid-4,.grid-half{grid-template-columns:1fr;}}
+
+.card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px;}
+.card-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+.card-head h3{font-size:15px; font-weight:700;}
+.card-head .muted{font-size:12px; color:var(--muted);}
+.card-head .link{font-size:12px; color:var(--blue); font-weight:700;}
+.chart-box{position:relative; height:280px;}
+.chart-box.sm{height:220px;}
+
+/* Table */
+.table-wrap{overflow-x:auto;}
+table{width:100%; border-collapse:collapse; font-size:13px;}
+thead th{
+  text-align:left; padding:12px 14px; color:var(--muted2); font-size:11px; text-transform:uppercase; letter-spacing:.6px;
+  border-bottom:1px solid var(--border); white-space:nowrap; font-weight:700;
+}
+tbody td{padding:13px 14px; border-bottom:1px solid #1a2138; white-space:nowrap; color:var(--text);}
+tbody tr:hover{background:#141b30;}
+tbody tr:last-child td{border-bottom:none;}
+.mono{font-family:'Sora',sans-serif; font-weight:600; color:var(--blue);}
+
+.badge{padding:4px 10px; border-radius:20px; font-size:11px; font-weight:700; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
+.badge::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor;}
+.badge-green{background:rgba(34,197,94,.15); color:var(--green);}
+.badge-blue{background:rgba(59,130,246,.15); color:var(--blue);}
+.badge-purple{background:rgba(168,85,247,.15); color:var(--purple);}
+.badge-red{background:rgba(239,68,68,.15); color:var(--red);}
+.badge-amber{background:rgba(245,158,11,.15); color:var(--amber);}
+.badge-gray{background:#ffffff12; color:var(--muted);}
+
+.progress{height:7px; background:#1a2138; border-radius:10px; overflow:hidden; width:100%;}
+.progress > div{height:100%; border-radius:10px;}
+
+.stars{color:var(--amber); font-size:12px;}
+
+/* Recommendation Cards */
+.rec-card{
+  background:var(--panel); border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:14px;
+  padding:18px 20px; margin-bottom:14px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+}
+.rec-card.p-critical{border-left-color:var(--red);}
+.rec-card.p-high{border-left-color:var(--amber);}
+.rec-card.p-medium{border-left-color:var(--blue);}
+.rec-card.p-low{border-left-color:var(--muted2);}
+.rec-left{flex:1; min-width:260px;}
+.rec-left h4{font-size:15px; font-weight:700; margin-bottom:6px;}
+.rec-tag{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; font-weight:700; margin-bottom:8px; display:inline-block;}
+.rec-evidence{list-style:none; margin-top:10px; display:flex; flex-direction:column; gap:6px;}
+.rec-evidence li{font-size:12.5px; color:var(--muted); display:flex; gap:8px; align-items:flex-start;}
+.rec-evidence li i{color:var(--green); margin-top:3px; font-size:10px;}
+.rec-actions{display:flex; flex-direction:column; gap:8px; align-items:flex-end; justify-content:center;}
+
+/* What-if */
+.slider-row{margin-bottom:22px;}
+.slider-row .lbl{display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:10px;}
+.slider-row .lbl span{color:var(--blue); font-weight:800;}
+input[type=range]{-webkit-appearance:none; width:100%; height:6px; border-radius:10px; background:#1a2138; outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--grad1); cursor:pointer; box-shadow:0 0 0 4px rgba(59,130,246,.2);}
+.impact-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px;}
+.impact-card{background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center;}
+.impact-card .val{font-size:20px; font-weight:800; margin:6px 0;}
+.impact-card .lbl2{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.5px;}
+.disclaimer{margin-top:18px; background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.3); color:#fbbf24; font-size:12px; padding:12px 16px; border-radius:10px; display:flex; gap:10px; align-items:center;}
+
+/* Heatmap */
+.heatmap{display:grid; grid-template-columns:50px repeat(7,1fr); gap:5px; font-size:10.5px;}
+.heatmap .hcell{aspect-ratio:1.6/1; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:10px;}
+.heatmap .hlabel{display:flex; align-items:center; justify-content:flex-end; color:var(--muted2); padding-right:4px;}
+.heatmap .hday{text-align:center; color:var(--muted2); font-weight:700; padding-bottom:4px;}
+
+/* Reports */
+.report-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px;}
+.report-card{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:14px;}
+.report-card .r-icon{width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px;}
+.report-card h4{font-size:14.5px; font-weight:700;}
+.report-card p{font-size:12px; color:var(--muted); line-height:1.5;}
+.report-btns{display:flex; gap:8px; margin-top:auto;}
+.report-btns button{flex:1; padding:9px; border-radius:8px; font-size:12px; font-weight:700; border:1px solid var(--border); background:var(--bg2); color:var(--text);}
+.report-btns button:hover{background:var(--panel2);}
+
+/* Settings */
+.settings-tabs{display:flex; gap:10px; margin-bottom:22px; border-bottom:1px solid var(--border); padding-bottom:0;}
+.stab{padding:12px 6px; font-size:13.5px; font-weight:700; color:var(--muted); border-bottom:2px solid transparent; cursor:pointer;}
+.stab.active{color:var(--text); border-color:var(--blue);}
+.toggle{width:44px; height:24px; border-radius:20px; background:#1a2138; position:relative; cursor:pointer; transition:.2s; flex:none;}
+.toggle.on{background:var(--grad1);}
+.toggle::after{content:""; position:absolute; width:18px; height:18px; border-radius:50%; background:#fff; top:3px; left:3px; transition:.2s;}
+.toggle.on::after{left:23px;}
+.settings-row{display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:1px solid #1a2138;}
+.settings-row:last-child{border-bottom:none;}
+.settings-row h4{font-size:13.5px; font-weight:700;}
+.settings-row p{font-size:12px; color:var(--muted); margin-top:2px;}
+
+.gauge-wrap{display:flex; align-items:center; justify-content:center; flex-direction:column; position:relative;}
+.gauge-center{position:absolute; top:52%; left:50%; transform:translate(-50%,-50%); text-align:center;}
+.gauge-center b{font-size:26px; display:block; font-weight:800;}
+.gauge-center span{font-size:11px; color:var(--muted);}
+
+.match-yes{color:var(--green); font-weight:700;}
+.match-no{color:var(--red); font-weight:700;}
+
+.tag-pill{display:inline-block; padding:5px 12px; border-radius:20px; font-size:11px; font-weight:700; background:var(--bg2); border:1px solid var(--border); margin:3px;}
+
+@media(max-width:900px){
+  .sidebar{position:fixed; left:-270px; height:100vh; z-index:100;}
+  .sidebar.mobile-open{left:0;}
+  .grid-2,.grid-2-r,.grid-3,.grid-4,.grid-half{grid-template-columns:1fr;}
+  .login-left{display:none;}
+  .impact-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== -->
+<!-- LOGIN PAGE -->
+<!-- ===================================================================== -->
+<div id="loginPage">
+  <div class="login-wrap">
+    <div class="login-left">
+      <div class="brand-row">
+        <div class="brand-icon"><i class="fa-solid fa-chart-pie"></i></div>
+        <div class="brand-text">Dine<span>IQ</span> Analytics</div>
+      </div>
+
+      <div class="login-hero">
+        <h1>Turn restaurant data <br>into <em>bold decisions.</em></h1>
+        <p>Big Data + Data Science powered intelligence for menu profitability, customer behavior, wastage, pricing and demand — driven by dual Spark & Python ML pipelines.</p>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="ico"><i class="fa-solid fa-bolt"></i></div>
+          <div><h4>Real-time Menu Intelligence</h4><p>Auto-classify dishes into Profit Drivers, Volume Drivers, Hidden Opportunities & Low Performers.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="ico"><i class="fa-solid fa-users"></i></div>
+          <div><h4>Customer Segmentation & RFM</h4><p>Identify high-value, at-risk and promotion-driven customers automatically.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="ico"><i class="fa-solid fa-diagram-project"></i></div>
+          <div><h4>Dual Pipeline Verification</h4><p>Compare Spark MLlib vs Python Scikit-learn predictions side-by-side.</p></div>
+        </div>
+      </div>
+
+      <div class="login-stats">
+        <div><b>1.2M+</b><span>Order Lines</span></div>
+        <div><b>50K+</b><span>Customers</span></div>
+        <div><b>20</b><span>Locations</span></div>
+        <div><b>94.2%</b><span>Model Agreement</span></div>
+      </div>
+    </div>
+
+    <div class="login-right">
+      <h2>Welcome back 👋</h2>
+      <p class="sub">Sign in to access the DineIQ Analytics command center.</p>
+
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <div class="field">
+          <label>Work Email</label>
+          <div class="input-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" value="admin@dineiq.com" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" value="••••••••••" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>Login As</label>
+          <select id="roleSelect">
+            <option>Administrator</option>
+            <option>Restaurant Manager</option>
+            <option>Data Analyst</option>
+            <option>Regional Manager</option>
+          </select>
+        </div>
+        <div class="row-between">
+          <label class="chk"><input type="checkbox" checked> Remember this device</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard</button>
+      </form>
+
+      <div class="demo-box"><b>Demo Access:</b> Any email/password works. Select a role and click "Sign In" to explore the full platform with sample data.</div>
+
+      <div class="divider">SECURED BY DINEIQ · ENTERPRISE SSO READY</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- APP SHELL -->
+<!-- ===================================================================== -->
+<div id="appShell" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon"><i class="fa-solid fa-chart-pie"></i></div>
+      <div class="brand-text" style="font-size:17px;">Dine<span style="color:#3b82f6">IQ</span></div>
+    </div>
+    <div class="nav-scroll">
+      <div class="sec-title">Main</div>
+      <div class="nav-item active" data-page="overview" data-title="Executive Overview" data-crumb="Home / Overview"><i class="fa-solid fa-gauge-high"></i><span class="nav-label">Overview</span></div>
+
+      <div class="sec-title">Analytics</div>
+      <div class="nav-item" data-page="menu" data-title="Menu Intelligence" data-crumb="Analytics / Menu"><i class="fa-solid fa-utensils"></i><span class="nav-label">Menu Intelligence</span></div>
+      <div class="nav-item" data-page="customers" data-title="Customer Intelligence" data-crumb="Analytics / Customers"><i class="fa-solid fa-user-group"></i><span class="nav-label">Customers</span></div>
+      <div class="nav-item" data-page="orders" data-title="Order Management" data-crumb="Analytics / Orders"><i class="fa-solid fa-receipt"></i><span class="nav-label">Orders</span></div>
+      <div class="nav-item" data-page="pricing" data-title="Pricing Intelligence" data-crumb="Analytics / Pricing"><i class="fa-solid fa-tags"></i><span class="nav-label">Pricing Intelligence</span></div>
+      <div class="nav-item" data-page="promotions" data-title="Promotion Analytics" data-crumb="Analytics / Promotions"><i class="fa-solid fa-bullhorn"></i><span class="nav-label">Promotions</span></div>
+      <div class="nav-item" data-page="wastage" data-title="Wastage & Inventory" data-crumb="Analytics / Wastage"><i class="fa-solid fa-dumpster"></i><span class="nav-label">Wastage & Inventory</span></div>
+      <div class="nav-item" data-page="locations" data-title="Multi-Location Intelligence" data-crumb="Analytics / Locations"><i class="fa-solid fa-shop"></i><span class="nav-label">Locations</span></div>
+
+      <div class="sec-title">Data Science</div>
+      <div class="nav-item" data-page="forecast" data-title="Demand Forecast" data-crumb="Data Science / Forecast"><i class="fa-solid fa-chart-line"></i><span class="nav-label">Demand Forecast</span></div>
+      <div class="nav-item" data-page="basket" data-title="Market Basket Analysis" data-crumb="Data Science / Basket"><i class="fa-solid fa-basket-shopping"></i><span class="nav-label">Market Basket</span></div>
+      <div class="nav-item" data-page="anomaly" data-title="Anomaly Detection" data-crumb="Data Science / Anomalies"><i class="fa-solid fa-triangle-exclamation"></i><span class="nav-label">Anomaly Detection</span><span class="nav-badge">6</span></div>
+      <div class="nav-item" data-page="pipeline" data-title="Dual-Pipeline Comparison" data-crumb="Data Science / ML Pipelines"><i class="fa-solid fa-code-compare"></i><span class="nav-label">ML Pipeline Compare</span></div>
+      <div class="nav-item" data-page="recommend" data-title="Recommendation Engine" data-crumb="Data Science / Recommendations"><i class="fa-solid fa-lightbulb"></i><span class="nav-label">Recommendations</span></div>
+      <div class="nav-item" data-page="whatif" data-title="What-If Simulator" data-crumb="Data Science / What-If"><i class="fa-solid fa-sliders"></i><span class="nav-label">What-If Simulator</span></div>
+
+      <div class="sec-title">System</div>
+      <div class="nav-item" data-page="reports" data-title="Reports & Export" data-crumb="System / Reports"><i class="fa-solid fa-file-export"></i><span class="nav-label">Reports</span></div>
+      <div class="nav-item" data-page="settings" data-title="Settings" data-crumb="System / Settings"><i class="fa-solid fa-gear"></i><span class="nav-label">Settings</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-mini">
+        <div class="avatar">SA</div>
+        <div>
+          <div class="um-name">Sarah Anderson</div>
+          <div class="um-role" id="sideRole">Administrator</div>
+        </div>
+        <i class="fa-solid fa-arrow-right-from-bracket" style="margin-left:auto; cursor:pointer; color:var(--muted);" onclick="logout()" title="Logout"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="hamburger" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></div>
+        <div>
+          <div class="page-title-mini" id="topTitle">Executive Overview</div>
+          <div class="page-crumb" id="topCrumb">Home / Overview</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search dishes, customers, orders..." id="globalSearch"></div>
+        <div class="date-chip"><i class="fa-regular fa-calendar"></i> May 1 – May 31, 2025 <i class="fa-solid fa-chevron-down" style="font-size:9px;"></i></div>
+        <div class="icon-btn" onclick="alert('🔔 3 New Alerts:\n\n• Wastage for Food Prep is 23% higher than usual.\n• Chicken Burger inventory running low at Downtown.\n• Weekend sales increased 18% vs last month.')"><i class="fa-regular fa-bell"></i><span class="dot"></span></div>
+        <div class="icon-btn" onclick="alert('⚙️ Spark Job Status: RUNNING\nLast Sync: 2 mins ago')"><i class="fa-solid fa-server"></i></div>
+        <div class="avatar" style="cursor:pointer;" onclick="logout()" title="Logout">SA</div>
+      </div>
+    </div>
+
+    <div class="content" id="contentArea">
+
+      <!-- =============================== OVERVIEW =============================== -->
+      <section class="page active" id="page-overview">
+        <div class="page-header">
+          <div><h1>Executive Overview</h1><p>Real-time restaurant performance across all 20 locations.</p></div>
+          <div class="header-actions">
+            <button class="btn btn-ghost"><i class="fa-solid fa-filter"></i> Filters</button>
+            <button class="btn btn-primary"><i class="fa-solid fa-download"></i> Export Summary</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon bg-blue"><i class="fa-solid fa-sack-dollar"></i></div></div><div class="kpi-label">Total Revenue</div><div class="kpi-value">$2.45M</div><div class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> 12.5% vs last month</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon bg-green"><i class="fa-solid fa-coins"></i></div></div><div class="kpi-label">Gross Profit</div><div class="kpi-value">$980.4K</div><div class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> 13.1% vs last month</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon bg-purple"><i class="fa-solid fa-receipt"></i></div></div><div class="kpi-label">Total Orders</div><div class="kpi-value">128,450</div><div class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> 8.3% vs last month</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon bg-teal"><i class="fa-solid fa-cart-shopping"></i></div></div><div class="kpi-label">Avg Order Value</div><div class="kpi-value">$22.02</div><div class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> 3.6% vs last month</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon bg-amber"><i class="fa-solid fa-bowl-food"></i></div></div><div class="kpi-label">Food Cost %</div><div class="kpi-value">28.4%</div><div class="kpi-delta down"><i class="fa-solid fa-arrow-down"></i> 2.1% improvement</div></div>
+          <div class="kpi-card"><div class="kpi-top"><div class="kpi-icon bg-pink"><i class="fa-solid fa-users"></i></div></div><div class="kpi-label">Active Customers</div><div class="kpi-value">52,340</div><div class="kpi-delta up"><i class="fa-solid fa-arrow-up"></i> 9.4% vs last month</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-chart-area" style="color:var(--blue)"></i> Revenue & Orders Trend</h3><span class="muted">Last 14 days</span></div>
+            <div class="chart-box"><canvas id="chartSalesTrend"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-chart-pie" style="color:var(--purple)"></i> Channel Mix</h3></div>
+            <div class="chart-box"><canvas id="chartChannelMix"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2-r">
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-triangle-exclamation" style="color:var(--red)"></i> Critical Alerts & Insights</h3></div>
+            <div id="overviewAlerts"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-fire" style="color:var(--amber)"></i> Peak Ordering Heatmap</h3><span class="muted">Orders by day & hour</span></div>
+            <div class="heatmap" id="heatmapGrid"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-crown" style="color:var(--amber)"></i> Top Performing Menu Items</h3><span class="link">View Menu Intelligence →</span></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Item</th><th>Category</th><th>Units Sold</th><th>Revenue</th><th>Margin</th><th>Class</th></tr></thead>
+              <tbody id="topMenuTable"></tbody>
+            </table></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-user-tag" style="color:var(--teal)"></i> Customer Segments</h3></div>
+            <div class="chart-box sm"><canvas id="chartOverviewSeg"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== MENU INTELLIGENCE =============================== -->
+      <section class="page" id="page-menu">
+        <div class="page-header">
+          <div><h1>Menu Intelligence</h1><p>Data-driven classification of every dish across profit, volume, ratings & wastage.</p></div>
+          <div class="header-actions"><button class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Menu Item</button></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-list"></i></div><div class="kpi-label">Total Menu Items</div><div class="kpi-value">156</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-green"><i class="fa-solid fa-star"></i></div><div class="kpi-label">Profit Drivers</div><div class="kpi-value">38</div><div class="kpi-delta up">Best margin + demand</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-bolt"></i></div><div class="kpi-label">Volume Drivers</div><div class="kpi-value">47</div><div class="kpi-delta">High demand, thin margin</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-gem"></i></div><div class="kpi-label">Hidden Opportunities</div><div class="kpi-value">29</div><div class="kpi-delta up">Promote these</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-red"><i class="fa-solid fa-arrow-trend-down"></i></div><div class="kpi-label">Low Performers</div><div class="kpi-value">42</div><div class="kpi-delta down">Review / Remove</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-braille" style="color:var(--blue)"></i> Profitability Quadrant (Margin % vs Units Sold)</h3></div>
+            <div class="chart-box"><canvas id="chartMenuQuadrant"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Classification Split</h3></div>
+            <div class="chart-box"><canvas id="chartMenuClass"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3><i class="fa-solid fa-table" style="color:var(--teal)"></i> Full Menu Performance Table</h3>
+          </div>
+          <div class="filter-bar">
+            <input id="menuSearch" placeholder="🔍 Search dish name..." oninput="renderMenuTable()">
+            <select id="menuCatFilter" onchange="renderMenuTable()">
+              <option value="">All Categories</option>
+              <option>Starters</option><option>Mains</option><option>Beverages</option><option>Desserts</option><option>Salads</option>
+            </select>
+            <select id="menuClassFilter" onchange="renderMenuTable()">
+              <option value="">All Classifications</option>
+              <option>Profit Driver</option><option>Volume Driver</option><option>Hidden Opportunity</option><option>Low Performer</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Item ID</th><th>Name</th><th>Category</th><th>Price</th><th>Cost</th><th>Margin</th><th>Units Sold</th><th>Revenue</th><th>Rating</th><th>Wastage</th><th>Classification</th></tr></thead>
+            <tbody id="menuTableBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- =============================== CUSTOMERS =============================== -->
+      <section class="page" id="page-customers">
+        <div class="page-header">
+          <div><h1>Customer Intelligence</h1><p>RFM-based segmentation, churn risk and lifetime value analysis.</p></div>
+          <div class="header-actions"><button class="btn btn-ghost"><i class="fa-solid fa-envelope"></i> Create Campaign</button></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-users"></i></div><div class="kpi-label">Total Customers</div><div class="kpi-value">52,340</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-green"><i class="fa-solid fa-user-plus"></i></div><div class="kpi-label">New This Month</div><div class="kpi-value">4,820</div><div class="kpi-delta up">+11.2%</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-repeat"></i></div><div class="kpi-label">Repeat Rate</div><div class="kpi-value">68.3%</div><div class="kpi-delta up">+4.6%</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-red"><i class="fa-solid fa-user-clock"></i></div><div class="kpi-label">At-Risk / Churn</div><div class="kpi-value">6,120</div><div class="kpi-delta down">Needs attention</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-teal"><i class="fa-solid fa-gem"></i></div><div class="kpi-label">Avg CLV</div><div class="kpi-value">$486</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>RFM Bubble Map (Recency vs Frequency, size = Spend)</h3></div>
+            <div class="chart-box"><canvas id="chartRFM"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Segments</h3></div>
+            <div class="chart-box"><canvas id="chartCustomerSeg"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-id-card" style="color:var(--blue)"></i> Customer Directory</h3><span class="muted">Anonymized profiles</span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Customer ID</th><th>Segment</th><th>Orders</th><th>Total Spend</th><th>Avg Order</th><th>Last Order</th><th>Fav. Category</th><th>Churn Risk</th></tr></thead>
+            <tbody id="customerTableBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- =============================== ORDERS =============================== -->
+      <section class="page" id="page-orders">
+        <div class="page-header">
+          <div><h1>Order Management</h1><p>Live and historical order-level transactions across all channels.</p></div>
+          <div class="header-actions"><button class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Order</button></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-receipt"></i></div><div class="kpi-label">Total Orders (30d)</div><div class="kpi-value">128,450</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-red"><i class="fa-solid fa-ban"></i></div><div class="kpi-label">Cancelled Orders</div><div class="kpi-value">1,842</div><div class="kpi-delta down">1.4% of total</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-green"><i class="fa-solid fa-stopwatch"></i></div><div class="kpi-label">Avg Prep Time</div><div class="kpi-value">14.2 min</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-basket-shopping"></i></div><div class="kpi-label">Avg Basket Size</div><div class="kpi-value">2.8 items</div></div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input id="orderSearch" placeholder="🔍 Search Order ID or Customer..." oninput="renderOrdersTable()">
+            <select id="orderStatusFilter" onchange="renderOrdersTable()">
+              <option value="">All Status</option><option>Completed</option><option>Preparing</option><option>Cancelled</option><option>Refunded</option>
+            </select>
+            <select id="orderChannelFilter" onchange="renderOrdersTable()">
+              <option value="">All Channels</option><option>Dine-in</option><option>Takeaway</option><option>Delivery App</option><option>Website</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Location</th><th>Channel</th><th>Items</th><th>Total</th><th>Status</th><th>Date/Time</th></tr></thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- =============================== PRICING =============================== -->
+      <section class="page" id="page-pricing">
+        <div class="page-header">
+          <div><h1>Pricing Intelligence</h1><p>Price elasticity, sensitivity classification and margin impact analysis.</p></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-red"><i class="fa-solid fa-fire-flame-curved"></i></div><div class="kpi-label">Highly Price Sensitive</div><div class="kpi-value">24 items</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-amber"><i class="fa-solid fa-scale-balanced"></i></div><div class="kpi-label">Moderately Sensitive</div><div class="kpi-value">61 items</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-green"><i class="fa-solid fa-shield"></i></div><div class="kpi-label">Low Sensitivity</div><div class="kpi-value">71 items</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-dollar-sign"></i></div><div class="kpi-label">Avg Price Change (90d)</div><div class="kpi-value">+4.8%</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Price Change % vs Demand Change %</h3></div>
+            <div class="chart-box"><canvas id="chartElasticity"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Price History — Truffle Risotto (M001)</h3></div>
+            <div class="chart-box"><canvas id="chartPriceHistory"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Price Sensitivity Classification</h3></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Item</th><th>Current Price</th><th>Last Change</th><th>Demand Impact</th><th>Elasticity</th><th>Sensitivity</th></tr></thead>
+            <tbody id="pricingTableBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- =============================== PROMOTIONS =============================== -->
+      <section class="page" id="page-promotions">
+        <div class="page-header">
+          <div><h1>Promotion Analytics</h1><p>Effectiveness scoring and promotion-trap detection.</p></div>
+          <div class="header-actions"><button class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Campaign</button></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-bullhorn"></i></div><div class="kpi-label">Active Campaigns</div><div class="kpi-value">8</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-green"><i class="fa-solid fa-check"></i></div><div class="kpi-label">Effective Promotions</div><div class="kpi-value">5</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-red"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="kpi-label">Promotion Traps Found</div><div class="kpi-value">3</div><div class="kpi-delta down">Profit erosion detected</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-user-plus"></i></div><div class="kpi-label">New Customers Acquired</div><div class="kpi-value">2,140</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <div class="card-head"><h3><i class="fa-solid fa-radiation" style="color:var(--red)"></i> Promotion Trap Alerts</h3></div>
+          <div id="promoTrapAlerts"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Campaign Performance</h3></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Campaign</th><th>Type</th><th>Discount</th><th>Orders Influenced</th><th>Revenue Lift</th><th>Margin Impact</th><th>Wastage Impact</th><th>Verdict</th></tr></thead>
+            <tbody id="promoTableBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- =============================== WASTAGE =============================== -->
+      <section class="page" id="page-wastage">
+        <div class="page-header">
+          <div><h1>Wastage & Inventory Intelligence</h1><p>Food wastage patterns, risk prediction and stock levels.</p></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-red"><i class="fa-solid fa-dumpster"></i></div><div class="kpi-label">Total Wastage Cost</div><div class="kpi-value">$48,210</div><div class="kpi-delta down">+6.8% of sales</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-amber"><i class="fa-solid fa-percent"></i></div><div class="kpi-label">Wastage Rate</div><div class="kpi-value">6.8%</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="kpi-label">High-Risk Items</div><div class="kpi-value">12</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-boxes-stacked"></i></div><div class="kpi-label">Low Stock Alerts</div><div class="kpi-value">7</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Wastage Trend (30 Days)</h3></div>
+            <div class="chart-box"><canvas id="chartWastageTrend"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Wastage by Category</h3></div>
+            <div class="chart-box"><canvas id="chartWastageCat"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>High-Wastage Items (Risk Predicted)</h3></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Item</th><th>Location</th><th>Wastage %</th><th>Cost</th><th>Risk</th></tr></thead>
+              <tbody id="wastageTableBody"></tbody>
+            </table></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Inventory Stock Levels</h3></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Ingredient</th><th>Stock</th><th>Reorder Level</th><th>Status</th></tr></thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== LOCATIONS =============================== -->
+      <section class="page" id="page-locations">
+        <div class="page-header">
+          <div><h1>Multi-Location Intelligence</h1><p>Comparative performance across 20 restaurant locations.</p></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-shop"></i></div><div class="kpi-label">Total Locations</div><div class="kpi-value">20</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-green"><i class="fa-solid fa-trophy"></i></div><div class="kpi-label">Top Performer</div><div class="kpi-value">Downtown Flagship</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-red"><i class="fa-solid fa-arrow-trend-down"></i></div><div class="kpi-label">Needs Attention</div><div class="kpi-value">Riverside Plaza</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-star"></i></div><div class="kpi-label">Avg Rating (All)</div><div class="kpi-value">4.5 / 5</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <div class="card-head"><h3>Revenue by Location</h3></div>
+          <div class="chart-box"><canvas id="chartLocationRevenue"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Location Comparison Matrix</h3></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Location</th><th>City</th><th>Revenue</th><th>Profit</th><th>AOV</th><th>Customers</th><th>Wastage%</th><th>Rating</th><th>Status</th></tr></thead>
+            <tbody id="locationsTableBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- =============================== FORECAST =============================== -->
+      <section class="page" id="page-forecast">
+        <div class="page-header">
+          <div><h1>Demand Forecast Dashboard</h1><p>Time-aware forecasting with configurable horizon — Spark MLlib & Prophet-style models.</p></div>
+          <div class="header-actions">
+            <select style="background:var(--panel); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:10px;">
+              <option>Forecast Horizon: 7 Days</option>
+              <option>Forecast Horizon: 14 Days</option>
+              <option>Forecast Horizon: 30 Days</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-bullseye"></i></div><div class="kpi-label">MAE</div><div class="kpi-value">18.4 units</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-green"><i class="fa-solid fa-square-root-variable"></i></div><div class="kpi-label">RMSE</div><div class="kpi-value">24.7 units</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-percent"></i></div><div class="kpi-label">MAPE</div><div class="kpi-value">7.9%</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-teal"><i class="fa-solid fa-chart-simple"></i></div><div class="kpi-label">R² Score</div><div class="kpi-value">0.91</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <div class="card-head"><h3>Historical vs Forecasted Demand — All Items</h3><span class="muted">Shaded = 95% confidence interval</span></div>
+          <div class="chart-box"><canvas id="chartForecast"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Item-Level Forecast (Next 7 Days)</h3></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Item</th><th>Category</th><th>Avg Daily Demand</th><th>Forecasted Demand</th><th>Confidence</th><th>Stock Recommendation</th></tr></thead>
+            <tbody id="forecastTableBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- =============================== MARKET BASKET =============================== -->
+      <section class="page" id="page-basket">
+        <div class="page-header">
+          <div><h1>Market Basket Analysis</h1><p>Association-rule mining for cross-sell, upsell & combo recommendations.</p></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-link"></i></div><div class="kpi-label">Rules Discovered</div><div class="kpi-value">312</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-green"><i class="fa-solid fa-box-open"></i></div><div class="kpi-label">Suggested Bundles</div><div class="kpi-value">18</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-arrow-up-right-dots"></i></div><div class="kpi-label">Avg Lift (Top 10)</div><div class="kpi-value">2.68</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-amber"><i class="fa-solid fa-cart-plus"></i></div><div class="kpi-label">Est. Uplift from Bundles</div><div class="kpi-value">+$62K/mo</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+          <div class="card-head"><h3>Top Association Rules</h3><span class="muted">Support · Confidence · Lift</span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Antecedent (If bought)</th><th></th><th>Consequent (Then bought)</th><th>Support</th><th>Confidence</th><th>Lift</th></tr></thead>
+            <tbody id="basketTableBody"></tbody>
+          </table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3><i class="fa-solid fa-box-open" style="color:var(--green)"></i> Recommended Combo Bundles</h3></div>
+          <div class="report-grid" id="bundleCards"></div>
+        </div>
+      </section>
+
+      <!-- =============================== ANOMALY DETECTION =============================== -->
+      <section class="page" id="page-anomaly">
+        <div class="page-header">
+          <div><h1>Anomaly Detection</h1><p>Sales, rating and transaction anomalies flagged automatically.</p></div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-icon bg-red"><i class="fa-solid fa-bolt"></i></div><div class="kpi-label">Active Anomalies</div><div class="kpi-value">8</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-amber"><i class="fa-solid fa-star-half-stroke"></i></div><div class="kpi-label">Rating Anomalies</div><div class="kpi-value">3</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-blue"><i class="fa-solid fa-chart-line"></i></div><div class="kpi-label">Sales Anomalies</div><div class="kpi-value">4</div></div>
+          <div class="kpi-card"><div class="kpi-icon bg-purple"><i class="fa-solid fa-copy"></i></div><div class="kpi-label">Duplicate Transactions</div><div class="kpi-value">1</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Sales Volume Anomaly Trend</h3></div>
+            <div class="chart-box"><canvas id="chartAnomalyTrend"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Anomaly Feed</h3></div>
+            <div id="anomalyFeed" style="max-height:280px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== ML PIPELINE COMPARISON =============================== -->
+      <section class="page" id="page-pipeline">
+        <div class="page-header">
+          <div><h1>Dual-Pipeline Model Comparison</h1><p>Independent verification: Apache Spark MLlib vs Python Scikit-learn pipeline.</p></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-head"><h3>Overall Agreement</h3></div>
+            <div class="gauge-wrap">
+              <div class="chart-box sm" style="width:220px; height:150px;"><canvas id="chartAgreement"></canvas></div>
+              <div class="gauge-center"><b>94.2%</b><span>Match Rate</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-brands fa-python" style="color:#facc15"></i> Spark MLlib (Random Forest)</h3></div>
+            <div class="settings-row"><h4>Accuracy</h4><b>89.4%</b></div>
+            <div class="settings-row"><h4>Precision</h4><b>0.87</b></div>
+            <div class="settings-row"><h4>Recall</h4><b>0.86</b></div>
+            <div class="settings-row"><h4>F1-Score</h4><b>0.865</b></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-brands fa-python" style="color:#3b82f6"></i> Python (XGBoost)</h3></div>
+            <div class="settings-row"><h4>Accuracy</h4><b>91.1%</b></div>
+            <div class="settings-row"><h4>Precision</h4><b>0.90</b></div>
+            <div class="settings-row"><h4>Recall</h4><b>0.88</b></div>
+            <div class="settings-row"><h4>F1-Score</h4><b>0.89</b></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Prediction Comparison — Customer Segmentation Task</h3><span class="muted">Sample of 100 unseen records</span></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Record ID</th><th>Actual</th><th>Spark Result</th><th>Python Result</th><th>Match</th><th>Confidence Diff</th></tr></thead>
+            <tbody id="comparisonTableBody"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <!-- =============================== RECOMMENDATIONS =============================== -->
+      <section class="page" id="page-recommend">
+        <div class="page-header">
+          <div><h1>Recommendation Engine</h1><p>Evidence-based, prioritized actions generated from analytical models.</p></div>
+          <div class="header-actions">
+            <select style="background:var(--panel); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:10px;">
+              <option>All Priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+            </select>
+          </div>
+        </div>
+        <div id="recommendList"></div>
+      </section>
+
+      <!-- =============================== WHAT-IF =============================== -->
+      <section class="page" id="page-whatif">
+        <div class="page-header">
+          <div><h1>What-If Scenario Simulator</h1><p>Simulate pricing, promotion and inventory decisions before applying them.</p></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-sliders" style="color:var(--blue)"></i> Simulation Controls</h3></div>
+            <div class="field"><label>Target Menu Item</label>
+              <select><option>Truffle Risotto (M001)</option><option>Grilled Salmon (M014)</option><option>Beef Burger (M022)</option><option>Margherita Pizza (M009)</option></select>
+            </div>
+            <div class="slider-row">
+              <div class="lbl">Price Change <span id="valPrice">+5%</span></div>
+              <input type="range" id="sliderPrice" min="-30" max="30" value="5" oninput="updateWhatIf()">
+            </div>
+            <div class="slider-row">
+              <div class="lbl">Discount / Promotion <span id="valDiscount">10%</span></div>
+              <input type="range" id="sliderDiscount" min="0" max="60" value="10" oninput="updateWhatIf()">
+            </div>
+            <div class="slider-row">
+              <div class="lbl">Promotion Frequency <span id="valFreq">2x / month</span></div>
+              <input type="range" id="sliderFreq" min="0" max="8" value="2" oninput="updateWhatIf()">
+            </div>
+            <div class="slider-row">
+              <div class="lbl">Preparation Quantity Change <span id="valPrep">0%</span></div>
+              <input type="range" id="sliderPrep" min="-40" max="40" value="0" oninput="updateWhatIf()">
+            </div>
+            <button class="btn btn-primary" onclick="runSimulation()"><i class="fa-solid fa-flask"></i> Run Simulation</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-chart-column" style="color:var(--green)"></i> Estimated Business Impact</h3></div>
+            <div class="chart-box sm"><canvas id="chartWhatIf"></canvas></div>
+            <div class="impact-grid">
+              <div class="impact-card"><div class="lbl2">Revenue</div><div class="val" id="impactRevenue" style="color:var(--green)">+$4,820</div></div>
+              <div class="impact-card"><div class="lbl2">Margin</div><div class="val" id="impactMargin" style="color:var(--blue)">+2.1%</div></div>
+              <div class="impact-card"><div class="lbl2">Demand</div><div class="val" id="impactDemand" style="color:var(--purple)">+8.4%</div></div>
+              <div class="impact-card"><div class="lbl2">Wastage</div><div class="val" id="impactWastage" style="color:var(--red)">+1.2%</div></div>
+            </div>
+            <div class="disclaimer"><i class="fa-solid fa-circle-info"></i> These are simulated estimates based on historical elasticity models — not actual results.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== REPORTS =============================== -->
+      <section class="page" id="page-reports">
+        <div class="page-header">
+          <div><h1>Reports & Data Export</h1><p>Generate and download analytical reports in CSV / Excel / PDF format.</p></div>
+        </div>
+        <div class="report-grid" id="reportsGrid"></div>
+      </section>
+
+      <!-- =============================== SETTINGS =============================== -->
+      <section class="page" id="page-settings">
+        <div class="page-header">
+          <div><h1>Settings</h1><p>Manage your account, roles, permissions and system configuration.</p></div>
+        </div>
+
+        <div class="settings-tabs">
+          <div class="stab active">Profile</div>
+          <div class="stab">Roles & Permissions</div>
+          <div class="stab">Notifications</div>
+          <div class="stab">System</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Profile Information</h3></div>
+            <div class="field"><label>Full Name</label><input value="Sarah Anderson"></div>
+            <div class="field"><label>Email</label><input value="sarah.anderson@dineiq.com"></div>
+            <div class="field"><label>Role</label><input value="Administrator" disabled></div>
+            <button class="btn btn-primary" style="width:auto; padding:12px 24px;">Save Changes</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Notification Preferences</h3></div>
+            <div class="settings-row"><div><h4>Critical Alerts</h4><p>Anomalies, wastage spikes, promotion traps</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="settings-row"><div><h4>Weekly Summary Email</h4><p>Every Monday 9 AM</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="settings-row"><div><h4>Forecast Updates</h4><p>Notify when new forecast is generated</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            <div class="settings-row"><div><h4>Model Retraining Alerts</h4><p>Spark / Python pipeline status</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Role & Permission Matrix</h3></div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Role</th><th>Dashboards</th><th>Manage Menu</th><th>Manage Promotions</th><th>Export Data</th><th>System Settings</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Administrator</td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td></tr>
+                <tr><td class="mono">Regional Manager</td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-xmark" style="color:var(--red)"></i></td></tr>
+                <tr><td class="mono">Restaurant Manager</td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-xmark" style="color:var(--red)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-xmark" style="color:var(--red)"></i></td></tr>
+                <tr><td class="mono">Data Analyst</td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-xmark" style="color:var(--red)"></i></td><td><i class="fa-solid fa-xmark" style="color:var(--red)"></i></td><td><i class="fa-solid fa-check" style="color:var(--green)"></i></td><td><i class="fa-solid fa-xmark" style="color:var(--red)"></i></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>System & Pipeline Status</h3></div>
+            <div class="settings-row"><div><h4>Apache Spark Cluster</h4><p>Last job: 2 mins ago</p></div><span class="badge badge-green">Online</span></div>
+            <div class="settings-row"><div><h4>Python ML Pipeline</h4><p>Last retrain: 4 hours ago</p></div><span class="badge badge-green">Online</span></div>
+            <div class="settings-row"><div><h4>Database (PostgreSQL)</h4><p>1.2M records synced</p></div><span class="badge badge-green">Healthy</span></div>
+            <div class="settings-row"><div><h4>Parquet Storage</h4><p>842 MB / processed dataset</p></div><span class="badge badge-blue">Optimized</span></div>
+            <div class="settings-row"><div><h4>Data Quality Score</h4><p>Missing/duplicate/invalid checks</p></div><span class="badge badge-amber">96.4%</span></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   AUTH
+========================================================================= */
+function handleLogin(e){
+  e.preventDefault();
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('appShell').style.display='flex';
+  document.getElementById('sideRole').textContent = document.getElementById('roleSelect').value;
+  setTimeout(initAllCharts, 50);
+  return false;
+}
+function logout(){
+  document.getElementById('appShell').style.display='none';
+  document.getElementById('loginPage').style.display='flex';
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('collapsed');
+}
+
+/* =========================================================================
+   NAVIGATION
+========================================================================= */
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    item.classList.add('active');
+    const pageId = item.dataset.page;
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+pageId).classList.add('active');
+    document.getElementById('topTitle').textContent = item.dataset.title;
+    document.getElementById('topCrumb').textContent = item.dataset.crumb;
+    document.getElementById('contentArea').scrollTop = 0;
+  });
+});
+
+/* =========================================================================
+   DUMMY DATA
+========================================================================= */
+const CATS = ['Starters','Mains','Beverages','Desserts','Salads'];
+const CLASS_COLORS = {'Profit Driver':'badge-green','Volume Driver':'badge-blue','Hidden Opportunity':'badge-purple','Low Performer':'badge-red'};
+
+const menuItems = [
+ {id:'M001',name:'Truffle Risotto',cat:'Mains',price:24.99,cost:8.20,units:1240,rating:4.7,waste:3.2,cls:'Profit Driver'},
+ {id:'M002',name:'Grilled Salmon',cat:'Mains',price:22.50,cost:9.10,units:1890,rating:4.6,waste:4.1,cls:'Profit Driver'},
+ {id:'M003',name:'Margherita Pizza',cat:'Mains',price:18.99,cost:8.50,units:3420,rating:4.4,waste:2.5,cls:'Volume Driver'},
+ {id:'M004',name:'Beef Burger',cat:'Mains',price:14.20,cost:8.70,units:4210,rating:3.9,waste:6.8,cls:'Volume Driver'},
+ {id:'M005',name:'Caesar Salad',cat:'Salads',price:12.99,cost:4.10,units:2150,rating:4.5,waste:2.1,cls:'Hidden Opportunity'},
+ {id:'M006',name:'Loaded Nachos',cat:'Starters',price:11.50,cost:5.40,units:980,rating:3.6,waste:9.4,cls:'Low Performer'},
+ {id:'M007',name:'Chocolate Lava Cake',cat:'Desserts',price:9.99,cost:2.80,units:2680,rating:4.8,waste:1.8,cls:'Profit Driver'},
+ {id:'M008',name:'Creamy Mushroom Soup',cat:'Starters',price:8.50,cost:3.20,units:410,rating:4.3,waste:12.5,cls:'Low Performer'},
+ {id:'M009',name:'Chicken Tikka',cat:'Mains',price:16.75,cost:6.10,units:2990,rating:4.6,waste:3.8,cls:'Profit Driver'},
+ {id:'M010',name:'Lemonade',cat:'Beverages',price:4.50,cost:0.80,units:5230,rating:4.2,waste:0.9,cls:'Volume Driver'},
+ {id:'M011',name:'Wild Mushroom Soup',cat:'Starters',price:9.20,cost:4.80,units:320,rating:4.0,waste:14.2,cls:'Low Performer'},
+ {id:'M012',name:'Quinoa Bowl',cat:'Salads',price:13.99,cost:5.60,units:610,rating:4.7,waste:4.4,cls:'Hidden Opportunity'},
+ {id:'M013',name:'Pasta Alfredo',cat:'Mains',price:17.20,cost:7.90,units:2140,rating:4.1,waste:5.1,cls:'Volume Driver'},
+ {id:'M014',name:'Burrata Salad',cat:'Salads',price:15.50,cost:6.20,units:540,rating:4.8,waste:2.9,cls:'Hidden Opportunity'},
+ {id:'M015',name:'Stuffed Bell Peppers',cat:'Mains',price:16.00,cost:9.80,units:290,rating:3.5,waste:16.8,cls:'Low Performer'},
+ {id:'M016',name:'Steak Frites',cat:'Mains',price:29.99,cost:14.20,units:870,rating:4.6,waste:3.4,cls:'Profit Driver'},
+ {id:'M017',name:'Iced Cappuccino',cat:'Beverages',price:5.20,cost:1.10,units:3980,rating:4.4,waste:0.5,cls:'Volume Driver'},
+ {id:'M018',name:'Cheesecake',cat:'Desserts',price:8.75,cost:2.60,units:1780,rating:4.5,waste:2.0,cls:'Profit Driver'},
+];
+
+function margin(item){ return ((item.price-item.cost)/item.price*100); }
+function revenue(item){ return item.price*item.units; }
+
+const customers = [
+ {id:'C-10234', seg:'High-Value Loyal', orders:42, spend:2840.50, aov:67.6, last:'2 days ago', cat:'Mains', risk:'Low'},
+ {id:'C-10391', seg:'Frequent', orders:31, spend:1120.30, aov:36.1, last:'5 days ago', cat:'Salads', risk:'Low'},
+ {id:'C-10455', seg:'Promotion-Driven', orders:18, spend:410.20, aov:22.8, last:'1 day ago', cat:'Desserts', risk:'Medium'},
+ {id:'C-10589', seg:'At-Risk', orders:9, spend:280.90, aov:31.2, last:'46 days ago', cat:'Beverages', risk:'High'},
+ {id:'C-10672', seg:'New', orders:2, spend:64.50, aov:32.3, last:'3 days ago', cat:'Mains', risk:'Low'},
+ {id:'C-10734', seg:'Occasional', orders:6, spend:198.40, aov:33.1, last:'22 days ago', cat:'Starters', risk:'Medium'},
+ {id:'C-10812', seg:'High-Value Loyal', orders:55, spend:3920.00, aov:71.3, last:'Today', cat:'Mains', risk:'Low'},
+ {id:'C-10933', seg:'At-Risk', orders:11, spend:340.10, aov:30.9, last:'52 days ago', cat:'Salads', risk:'High'},
+ {id:'C-11045', seg:'Frequent', orders:27, spend:940.80, aov:34.8, last:'4 days ago', cat:'Desserts', risk:'Low'},
+ {id:'C-11189', seg:'New', orders:1, spend:28.50, aov:28.5, last:'1 day ago', cat:'Beverages', risk:'Low'},
+ {id:'C-11278', seg:'Promotion-Driven', orders:22, spend:520.60, aov:23.7, last:'6 days ago', cat:'Mains', risk:'Medium'},
+ {id:'C-11390', seg:'Occasional', orders:4, spend:132.20, aov:33.0, last:'30 days ago', cat:'Starters', risk:'Medium'},
+];
+
+const orders = [
+ {id:'ORD-98213', cust:'C-10234', loc:'Downtown Flagship', ch:'Dine-in', items:4, total:86.40, status:'Completed', time:'Today 12:45 PM'},
+ {id:'ORD-98214', cust:'C-10391', loc:'Midtown Central', ch:'Delivery App', items:2, total:34.20, status:'Preparing', time:'Today 12:40 PM'},
+ {id:'ORD-98215', cust:'C-10455', loc:'Brooklyn Heights', ch:'Takeaway', items:3, total:52.10, status:'Completed', time:'Today 12:32 PM'},
+ {id:'ORD-98216', cust:'C-10589', loc:'Riverside Plaza', ch:'Website', items:1, total:14.20, status:'Cancelled', time:'Today 12:20 PM'},
+ {id:'ORD-98217', cust:'C-10672', loc:'Uptown Terrace', ch:'Dine-in', items:5, total:112.80, status:'Completed', time:'Today 12:10 PM'},
+ {id:'ORD-98218', cust:'C-10734', loc:'Downtown Flagship', ch:'Delivery App', items:2, total:41.50, status:'Refunded', time:'Today 11:58 AM'},
+ {id:'ORD-98219', cust:'C-10812', loc:'Chicago Loop', ch:'Dine-in', items:6, total:148.90, status:'Completed', time:'Today 11:45 AM'},
+ {id:'ORD-98220', cust:'C-10933', loc:'LA Sunset', ch:'Takeaway', items:1, total:18.99, status:'Completed', time:'Today 11:30 AM'},
+ {id:'ORD-98221', cust:'C-11045', loc:'Miami Beachside', ch:'Website', items:3, total:63.40, status:'Preparing', time:'Today 11:20 AM'},
+ {id:'ORD-98222', cust:'C-11189', loc:'Midtown Central', ch:'Dine-in', items:2, total:29.80, status:'Completed', time:'Today 11:05 AM'},
+ {id:'ORD-98223', cust:'C-11278', loc:'Downtown Flagship', ch:'Delivery App', items:4, total:78.60, status:'Completed', time:'Today 10:52 AM'},
+ {id:'ORD-98224', cust:'C-11390', loc:'Brooklyn Heights', ch:'Takeaway', items:1, total:16.50, status:'Cancelled', time:'Today 10:40 AM'},
+];
+
+const locations = [
+ {name:'Downtown Flagship', city:'New York', rev:245000, profit:98000, aov:24.5, cust:5230, waste:5.2, rating:4.6},
+ {name:'Midtown Central', city:'New York', rev:198500, profit:76200, aov:23.1, cust:4680, waste:6.1, rating:4.5},
+ {name:'Brooklyn Heights', city:'New York', rev:167300, profit:61400, aov:21.8, cust:3920, waste:7.4, rating:4.3},
+ {name:'Chicago Loop', city:'Chicago', rev:210400, profit:84500, aov:24.9, cust:4990, waste:5.8, rating:4.6},
+ {name:'LA Sunset', city:'Los Angeles', rev:189700, profit:70200, aov:22.6, cust:4310, waste:6.5, rating:4.4},
+ {name:'Miami Beachside', city:'Miami', rev:176200, profit:65800, aov:23.9, cust:3870, waste:8.1, rating:4.2},
+ {name:'Uptown Terrace', city:'New York', rev:142800, profit:48900, aov:20.4, cust:3210, waste:6.9, rating:4.1},
+ {name:'Riverside Plaza', city:'Austin', rev:98400, profit:24100, aov:18.7, cust:2340, waste:11.4, rating:3.6},
+ {name:'Seattle Harbor', city:'Seattle', rev:154600, profit:56300, aov:22.2, cust:3560, waste:6.3, rating:4.4},
+ {name:'Boston Commons', city:'Boston', rev:161200, profit:59700, aov:23.4, cust:3680, waste:5.9, rating:4.5},
+];
+
+const promotions = [
+ {name:'Weekend Combo 20% Off', type:'Discount', disc:'20%', orders:3200, lift:'+18%', margin:'-4.2%', waste:'+0.8%', verdict:'Effective'},
+ {name:'Buy 1 Get 1 Dessert', type:'BOGO', disc:'50%', orders:1450, lift:'+9%', margin:'-11.5%', waste:'+3.4%', verdict:'Trap'},
+ {name:'Loyalty Points x2', type:'Loyalty', disc:'0%', orders:2870, lift:'+12%', margin:'+1.2%', waste:'0%', verdict:'Effective'},
+ {name:'Flash Lunch Deal', type:'Discount', disc:'30%', orders:1980, lift:'+22%', margin:'-8.9%', waste:'+2.1%', verdict:'Trap'},
+ {name:'App-Only First Order 15% Off', type:'Acquisition', disc:'15%', orders:2140, lift:'+31%', margin:'-2.1%', waste:'+0.4%', verdict:'Effective'},
+ {name:'Family Bundle Meal', type:'Bundle', disc:'10%', orders:1670, lift:'+14%', margin:'+3.8%', waste:'+0.6%', verdict:'Effective'},
+ {name:'Midweek Free Delivery', type:'Shipping', disc:'0%', orders:2410, lift:'+16%', margin:'+0.4%', waste:'0%', verdict:'Effective'},
+ {name:'Clearance Combo (Slow Items)', type:'Discount', disc:'40%', orders:890, lift:'+27%', margin:'-14.2%', waste:'+5.7%', verdict:'Trap'},
+];
+
+const wastageItems = [
+ {item:'Stuffed Bell Peppers', loc:'Riverside Plaza', pct:16.8, cost:4210, risk:'Critical'},
+ {item:'Wild Mushroom Soup', loc:'Uptown Terrace', pct:14.2, cost:2890, risk:'High'},
+ {item:'Creamy Mushroom Soup', loc:'Brooklyn Heights', pct:12.5, cost:2340, risk:'High'},
+ {item:'Loaded Nachos', loc:'Miami Beachside', pct:9.4, cost:1980, risk:'Medium'},
+ {item:'Beef Burger', loc:'Midtown Central', pct:6.8, cost:3120, risk:'Medium'},
+ {item:'Pasta Alfredo', loc:'Downtown Flagship', pct:5.1, cost:1650, risk:'Low'},
+];
+
+const inventoryItems = [
+ {name:'Salmon Fillet', stock:'42 kg', reorder:'50 kg', status:'Low Stock'},
+ {name:'Truffle Oil', stock:'8 L', reorder:'10 L', status:'Low Stock'},
+ {name:'Mozzarella Cheese', stock:'120 kg', reorder:'60 kg', status:'Healthy'},
+ {name:'Beef Patty', stock:'210 kg', reorder:'100 kg', status:'Healthy'},
+ {name:'Quinoa', stock:'34 kg', reorder:'40 kg', status:'Low Stock'},
+ {name:'Bell Peppers', stock:'96 kg', reorder:'50 kg', status:'Healthy'},
+ {name:'Chocolate (Dessert)', stock:'62 kg', reorder:'30 kg', status:'Healthy'},
+];
+
+const recommendations = [
+ {title:'Promote Truffle Risotto (M001)', priority:'high', cat:'Menu Optimization', evidence:['High contribution margin (67%)','4.7 average rating','Low current order frequency vs potential','Strong repeat purchase among existing buyers']},
+ {title:'Reduce Prep Quantity — Stuffed Bell Peppers', priority:'critical', cat:'Wastage', evidence:['16.8% wastage rate — highest in menu','Weak demand trend (-12% MoM)','Low rating (3.5/5)','Overproduction flagged at Riverside Plaza']},
+ {title:'Review Pricing — Beef Burger', priority:'medium', cat:'Pricing', evidence:['High volume but thin 38% margin','Moderately price sensitive classification','Competitor pricing 8% higher on average']},
+ {title:'Bundle Grilled Salmon + Quinoa Bowl', priority:'medium', cat:'Cross-Sell', evidence:['Lift score of 2.3 from basket analysis','61% confidence of joint purchase','Both items rated 4.6+ average']},
+ {title:'Investigate Riverside Plaza Location', priority:'critical', cat:'Location', evidence:['Wastage rate 11.4% — highest across locations','Rating dropped to 3.6/5','Profit margin 24% below network average']},
+ {title:'Target At-Risk Segment (6,120 customers) with Win-Back Offer', priority:'high', cat:'Customer', evidence:['Recency > 45 days for this segment','Historical response rate to win-back offers: 22%','Estimated recovered revenue: $48K']},
+ {title:'Discontinue or Redesign Wild Mushroom Soup', priority:'low', cat:'Menu Optimization', evidence:['Persistent Low Performer for 3 consecutive months','14.2% wastage','Below-average repeat purchase rate']},
+ {title:'Increase Stock Before Predicted Weekend Peak', priority:'high', cat:'Inventory', evidence:['Forecast model predicts +24% demand this weekend','Historical stockouts on 3 prior weekends','Impacted items: Beef Burger, Margherita Pizza']},
+ {title:'Discontinue "Clearance Combo" Promotion', priority:'critical', cat:'Promotion', evidence:['Sales +27% but margin -14.2%','Wastage increased +5.7% during promo period','Customers largely absent post-promotion (promotion trap)']},
+];
+
+const anomalies = [
+ {type:'Sales Spike', item:'Beef Burger', loc:'Midtown Central', detail:'Orders +340% vs 7-day average on May 14', sev:'medium', time:'2 hours ago'},
+ {type:'Rating Drop', item:'Caesar Salad', loc:'Brooklyn Heights', detail:'Avg rating fell from 4.5 → 2.9 within 72 hours', sev:'high', time:'5 hours ago'},
+ {type:'Duplicate Transaction', item:'Order ORD-97650', loc:'Downtown Flagship', detail:'Same order ID processed twice within 40 seconds', sev:'high', time:'1 day ago'},
+ {type:'Unusual Discount', item:'Steak Frites', loc:'Chicago Loop', detail:'62% discount applied — exceeds max allowed 40%', sev:'critical', time:'1 day ago'},
+ {type:'Sales Drop', item:'Lemonade', loc:'Miami Beachside', detail:'Orders -58% vs forecast for 3 consecutive days', sev:'medium', time:'2 days ago'},
+ {type:'Rating Spike', item:'Loaded Nachos', loc:'LA Sunset', detail:'214 identical 5★ ratings submitted within 1 hour', sev:'high', time:'3 days ago'},
+ {type:'Abnormal Order Value', item:'ORD-96210', loc:'Uptown Terrace', detail:'Order total of $842 — 38x average basket size', sev:'critical', time:'4 days ago'},
+ {type:'Wastage Outlier', item:'Wild Mushroom Soup', loc:'Uptown Terrace', detail:'Wastage quantity exceeds prepared quantity (data error)', sev:'medium', time:'5 days ago'},
+];
+
+const comparisonData = [
+ {id:'CUST-20911', actual:'High-Value Loyal', spark:'High-Value Loyal', python:'High-Value Loyal', match:true, diff:0.02},
+ {id:'CUST-20912', actual:'At-Risk', spark:'At-Risk', python:'Occasional', match:false, diff:0.34},
+ {id:'CUST-20913', actual:'Frequent', spark:'Frequent', python:'Frequent', match:true, diff:0.05},
+ {id:'CUST-20914', actual:'New', spark:'New', python:'New', match:true, diff:0.01},
+ {id:'CUST-20915', actual:'Promotion-Driven', spark:'Promotion-Driven', python:'Promotion-Driven', match:true, diff:0.08},
+ {id:'CUST-20916', actual:'Occasional', spark:'At-Risk', python:'Occasional', match:false, diff:0.29},
+ {id:'CUST-20917', actual:'High-Value Loyal', spark:'High-Value Loyal', python:'High-Value Loyal', match:true, diff:0.03},
+ {id:'CUST-20918', actual:'At-Risk', spark:'At-Risk', python:'At-Risk', match:true, diff:0.04},
+ {id:'CUST-20919', actual:'Frequent', spark:'Frequent', python:'High-Value Loyal', match:false, diff:0.31},
+ {id:'CUST-20920', actual:'New', spark:'New', python:'New', match:true, diff:0.02},
+ {id:'CUST-20921', actual:'Occasional', spark:'Occasional', python:'Occasional', match:true, diff:0.06},
+ {id:'CUST-20922', actual:'Promotion-Driven', spark:'Promotion-Driven', python:'Promotion-Driven', match:true, diff:0.05},
+];
+
+const basketRules = [
+ {a:'Grilled Salmon', b:'Quinoa Bowl', sup:0.042, conf:0.61, lift:2.3},
+ {a:'Margherita Pizza', b:'Iced Cappuccino', sup:0.068, conf:0.54, lift:1.9},
+ {a:'Beef Burger', b:'Lemonade', sup:0.091, conf:0.72, lift:2.1},
+ {a:'Truffle Risotto', b:'Burrata Salad', sup:0.031, conf:0.58, lift:2.7},
+ {a:'Chicken Tikka', b:'Caesar Salad', sup:0.038, conf:0.49, lift:1.7},
+ {a:'Steak Frites', b:'Chocolate Lava Cake', sup:0.026, conf:0.63, lift:2.9},
+ {a:'Pasta Alfredo', b:'Cheesecake', sup:0.034, conf:0.51, lift:1.8},
+ {a:'Loaded Nachos', b:'Iced Cappuccino', sup:0.019, conf:0.41, lift:1.4},
+];
+
+const forecastItems = [
+ {item:'Beef Burger', cat:'Mains', avg:142, forecast:176, conf:'High', rec:'Increase prep +24%'},
+ {item:'Margherita Pizza', cat:'Mains', avg:114, forecast:132, conf:'High', rec:'Increase prep +16%'},
+ {item:'Grilled Salmon', cat:'Mains', avg:63, forecast:58, conf:'Medium', rec:'Maintain current stock'},
+ {item:'Lemonade', cat:'Beverages', avg:174, forecast:210, conf:'High', rec:'Increase prep +21%'},
+ {item:'Chocolate Lava Cake', cat:'Desserts', avg:89, forecast:96, conf:'Medium', rec:'Slight increase +8%'},
+ {item:'Caesar Salad', cat:'Salads', avg:72, forecast:65, conf:'Low', rec:'Reduce prep -10%'},
+];
+
+/* =========================================================================
+   RENDER FUNCTIONS
+========================================================================= */
+function starRow(r){
+  let full=Math.floor(r), s='';
+  for(let i=0;i<5;i++) s+= i<full? '★':'☆';
+  return `<span class="stars">${s}</span> <span class="muted" style="font-size:11px;">${r.toFixed(1)}</span>`;
+}
+function riskBadge(r){
+  const map={Low:'badge-green',Medium:'badge-amber',High:'badge-red',Critical:'badge-red'};
+  return `<span class="badge ${map[r]||'badge-gray'}">${r}</span>`;
+}
+
+function renderTopMenu(){
+  const top = [...menuItems].sort((a,b)=>revenue(b)-revenue(a)).slice(0,6);
+  document.getElementById('topMenuTable').innerHTML = top.map(m=>`
+    <tr><td><b>${m.name}</b></td><td class="muted">${m.cat}</td><td>${m.units.toLocaleString()}</td>
+    <td>$${revenue(m).toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+    <td style="color:var(--green); font-weight:700;">${margin(m).toFixed(0)}%</td>
+    <td><span class="badge ${CLASS_COLORS[m.cls]}">${m.cls}</span></td></tr>`).join('');
+}
+
+function renderMenuTable(){
+  const q = (document.getElementById('menuSearch').value||'').toLowerCase();
+  const cf = document.getElementById('menuCatFilter').value;
+  const clf = document.getElementById('menuClassFilter').value;
+  const rows = menuItems.filter(m=>
+    m.name.toLowerCase().includes(q) &&
+    (cf===''||m.cat===cf) &&
+    (clf===''||m.cls===clf)
+  );
+  document.getElementById('menuTableBody').innerHTML = rows.map(m=>`
+    <tr><td class="mono">${m.id}</td><td><b>${m.name}</b></td><td class="muted">${m.cat}</td>
+    <td>$${m.price.toFixed(2)}</td><td>$${m.cost.toFixed(2)}</td>
+    <td style="color:${margin(m)>50?'var(--green)':margin(m)>30?'var(--amber)':'var(--red)'}; font-weight:700;">${margin(m).toFixed(0)}%</td>
+    <td>${m.units.toLocaleString()}</td><td>$${revenue(m).toLocaleString(undefined,{maximumFractionDigits:0})}</td>
+    <td>${starRow(m.rating)}</td>
+    <td style="color:${m.waste>10?'var(--red)':m.waste>5?'var(--amber)':'var(--green)'}">${m.waste}%</td>
+    <td><span class="badge ${CLASS_COLORS[m.cls]}">${m.cls}</span></td></tr>`).join('');
+}
+
+function renderCustomerTable(){
+  document.getElementById('customerTableBody').innerHTML = customers.map(c=>`
+    <tr><td class="mono">${c.id}</td><td><span class="badge badge-blue">${c.seg}</span></td>
+    <td>${c.orders}</td><td>$${c.spend.toLocaleString(undefined,{minimumFractionDigits:2})}</td>
+    <td>$${c.aov.toFixed(2)}</td><td class="muted">${c.last}</td><td class="muted">${c.cat}</td>
+    <td>${riskBadge(c.risk)}</td></tr>`).join('');
+}
+
+function renderOrdersTable(){
+  const q=(document.getElementById('orderSearch').value||'').toLowerCase();
+  const sf=document.getElementById('orderStatusFilter').value;
+  const cf=document.getElementById('orderChannelFilter').value;
+  const rows = orders.filter(o=>
+    (o.id.toLowerCase().includes(q)||o.cust.toLowerCase().includes(q)) &&
+    (sf===''||o.status===sf) && (cf===''||o.ch===cf)
+  );
+  const statusColor = {Completed:'badge-green',Preparing:'badge-blue',Cancelled:'badge-red',Refunded:'badge-amber'};
+  document.getElementById('ordersTableBody').innerHTML = rows.map(o=>`
+    <tr><td class="mono">${o.id}</td><td>${o.cust}</td><td class="muted">${o.loc}</td>
+    <td><span class="badge badge-gray">${o.ch}</span></td><td>${o.items}</td>
+    <td><b>$${o.total.toFixed(2)}</b></td><td><span class="badge ${statusColor[o.status]}">${o.status}</span></td>
+    <td class="muted">${o.time}</td></tr>`).join('');
+}
+
+function renderLocationsTable(){
+  document.getElementById('locationsTableBody').innerHTML = locations.map(l=>`
+    <tr><td><b>${l.name}</b></td><td class="muted">${l.city}</td>
+    <td>$${l.rev.toLocaleString()}</td><td>$${l.profit.toLocaleString()}</td>
+    <td>$${l.aov.toFixed(2)}</td><td>${l.cust.toLocaleString()}</td>
+    <td style="color:${l.waste>9?'var(--red)':l.waste>6?'var(--amber)':'var(--green)'}">${l.waste}%</td>
+    <td>${starRow(l.rating)}</td>
+    <td>${l.rating>=4.4?'<span class="badge badge-green">Top Tier</span>':l.rating>=4.0?'<span class="badge badge-blue">Stable</span>':'<span class="badge badge-red">Needs Attention</span>'}</td></tr>`).join('');
+}
+
+function renderPromoTable(){
+  document.getElementById('promoTableBody').innerHTML = promotions.map(p=>`
+    <tr><td><b>${p.name}</b></td><td class="muted">${p.type}</td><td>${p.disc}</td>
+    <td>${p.orders.toLocaleString()}</td><td style="color:var(--green)">${p.lift}</td>
+    <td style="color:${p.margin.startsWith('-')?'var(--red)':'var(--green)'}">${p.margin}</td>
+    <td style="color:${p.waste.startsWith('+')?'var(--red)':'var(--green)'}">${p.waste}</td>
+    <td><span class="badge ${p.verdict==='Effective'?'badge-green':'badge-red'}">${p.verdict}</span></td></tr>`).join('');
+
+  const traps = promotions.filter(p=>p.verdict==='Trap');
+  document.getElementById('promoTrapAlerts').innerHTML = traps.map(p=>`
+    <div class="rec-card p-critical">
+      <div class="rec-left">
+        <span class="rec-tag" style="color:var(--red)">Promotion Trap Detected</span>
+        <h4>${p.name}</h4>
+        <ul class="rec-evidence">
+          <li><i class="fa-solid fa-circle"></i> Revenue lift of ${p.lift} but margin impact of ${p.margin}</li>
+          <li><i class="fa-solid fa-circle"></i> Wastage increased by ${p.waste} during promotion window</li>
+          <li><i class="fa-solid fa-circle"></i> Customer purchases largely concentrated within discount period</li>
+        </ul>
+      </div>
+      <div class="rec-actions"><span class="badge badge-red">Critical</span><button class="btn btn-ghost" style="padding:8px 14px;">Review Campaign</button></div>
+    </div>`).join('');
+}
+
+function renderWastageTable(){
+  document.getElementById('wastageTableBody').innerHTML = wastageItems.map(w=>`
+    <tr><td><b>${w.item}</b></td><td class="muted">${w.loc}</td>
+    <td style="color:${w.pct>10?'var(--red)':'var(--amber)'}">${w.pct}%</td>
+    <td>$${w.cost.toLocaleString()}</td><td>${riskBadge(w.risk)}</td></tr>`).join('');
+
+  document.getElementById('inventoryTableBody').innerHTML = inventoryItems.map(i=>`
+    <tr><td><b>${i.name}</b></td><td>${i.stock}</td><td class="muted">${i.reorder}</td>
+    <td><span class="badge ${i.status==='Healthy'?'badge-green':'badge-red'}">${i.status}</span></td></tr>`).join('');
+}
+
+function renderPricingTable(){
+  const sens = ['Highly Price Sensitive','Moderately Price Sensitive','Low Price Sensitivity'];
+  const badgeMap = {'Highly Price Sensitive':'badge-red','Moderately Price Sensitive':'badge-amber','Low Price Sensitivity':'badge-green'};
+  const sample = menuItems.slice(0,10).map((m,i)=>({
+    item:m.name, price:m.price, change:(i%2===0?'+':'-')+(3+i)+'%',
+    impact:(i%3===0?'-':'+')+(2+i*1.3).toFixed(1)+'%', elastic:(0.4+i*0.15).toFixed(2),
+    sens: sens[i%3]
+  }));
+  document.getElementById('pricingTableBody').innerHTML = sample.map(s=>`
+    <tr><td><b>${s.item}</b></td><td>$${s.price.toFixed(2)}</td><td class="muted">${s.change}</td>
+    <td style="color:${s.impact.startsWith('-')?'var(--red)':'var(--green)'}">${s.impact}</td>
+    <td>${s.elastic}</td><td><span class="badge ${badgeMap[s.sens]}">${s.sens}</span></td></tr>`).join('');
+}
+
+function renderForecastTable(){
+  document.getElementById('forecastTableBody').innerHTML = forecastItems.map(f=>`
+    <tr><td><b>${f.item}</b></td><td class="muted">${f.cat}</td><td>${f.avg}</td>
+    <td style="font-weight:700; color:var(--blue)">${f.forecast}</td>
+    <td><span class="badge ${f.conf==='High'?'badge-green':f.conf==='Medium'?'badge-amber':'badge-red'}">${f.conf}</span></td>
+    <td class="muted">${f.rec}</td></tr>`).join('');
+}
+
+function renderBasketTable(){
+  document.getElementById('basketTableBody').innerHTML = basketRules.map(r=>`
+    <tr><td><b>${r.a}</b></td><td><i class="fa-solid fa-arrow-right" style="color:var(--muted2)"></i></td>
+    <td><b>${r.b}</b></td><td>${(r.sup*100).toFixed(1)}%</td><td>${(r.conf*100).toFixed(0)}%</td>
+    <td><span class="badge badge-purple">${r.lift.toFixed(1)}x</span></td></tr>`).join('');
+
+  document.getElementById('bundleCards').innerHTML = basketRules.slice(0,4).map(r=>`
+    <div class="report-card">
+      <div class="r-icon bg-purple"><i class="fa-solid fa-box-open"></i></div>
+      <h4>${r.a} + ${r.b}</h4>
+      <p>Confidence ${(r.conf*100).toFixed(0)}% · Lift ${r.lift.toFixed(1)}x — customers who buy ${r.a} are ${r.lift.toFixed(1)}x more likely to also buy ${r.b}.</p>
+      <div class="report-btns"><button onclick="alert('Combo bundle created!')"><i class="fa-solid fa-check"></i> Create Bundle</button></div>
+    </div>`).join('');
+}
+
+function renderAnomalyFeed(){
+  const sevColor={low:'badge-gray',medium:'badge-amber',high:'badge-red',critical:'badge-red'};
+  document.getElementById('anomalyFeed').innerHTML = anomalies.map(a=>`
+    <div style="display:flex; gap:12px; padding:12px 0; border-bottom:1px solid #1a2138;">
+      <div style="width:38px;height:38px;border-radius:10px;background:rgba(239,68,68,.12);display:flex;align-items:center;justify-content:center;color:var(--red); flex:none;"><i class="fa-solid fa-bolt"></i></div>
+      <div style="flex:1;">
+        <div style="display:flex; justify-content:space-between;"><b style="font-size:13px;">${a.type} — ${a.item}</b><span class="badge ${sevColor[a.sev]}">${a.sev}</span></div>
+        <div class="muted" style="font-size:12px; margin-top:3px;">${a.detail}</div>
+        <div class="muted" style="font-size:11px; margin-top:4px;"><i class="fa-regular fa-clock"></i> ${a.time} · ${a.loc}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderComparisonTable(){
+  document.getElementById('comparisonTableBody').innerHTML = comparisonData.map(c=>`
+    <tr><td class="mono">${c.id}</td><td>${c.actual}</td><td>${c.spark}</td><td>${c.python}</td>
+    <td>${c.match?'<span class="match-yes"><i class="fa-solid fa-check"></i> Match</span>':'<span class="match-no"><i class="fa-solid fa-xmark"></i> Mismatch</span>'}</td>
+    <td>${c.diff.toFixed(2)}</td></tr>`).join('');
+}
+
+function renderRecommendations(){
+  const icon={critical:'fa-fire',high:'fa-triangle-exclamation',medium:'fa-circle-info',low:'fa-leaf'};
+  document.getElementById('recommendList').innerHTML = recommendations.map(r=>`
+    <div class="rec-card p-${r.priority}">
+      <div class="rec-left">
+        <span class="rec-tag"><i class="fa-solid ${icon[r.priority]}"></i> ${r.cat}</span>
+        <h4>${r.title}</h4>
+        <ul class="rec-evidence">${r.evidence.map(e=>`<li><i class="fa-solid fa-check"></i> ${e}</li>`).join('')}</ul>
+      </div>
+      <div class="rec-actions">
+        <span class="badge ${r.priority==='critical'?'badge-red':r.priority==='high'?'badge-amber':r.priority==='medium'?'badge-blue':'badge-gray'}">${r.priority.toUpperCase()}</span>
+        <button class="btn btn-ghost" style="padding:8px 16px;" onclick="alert('Marked as In Progress ✅')">Take Action</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderReports(){
+  const reports = [
+    {name:'Menu Performance Report',icon:'fa-utensils',color:'bg-blue',desc:'Full profitability & classification breakdown for all 156 menu items.'},
+    {name:'Customer Segmentation Report',icon:'fa-users',color:'bg-purple',desc:'RFM scores, segment distribution & churn-risk customer list.'},
+    {name:'Market Basket Report',icon:'fa-basket-shopping',color:'bg-green',desc:'Association rules with support, confidence & lift for all combos.'},
+    {name:'Demand Forecast Report',icon:'fa-chart-line',color:'bg-teal',desc:'7/14/30-day forecast per item, category and location.'},
+    {name:'Wastage Report',icon:'fa-dumpster',color:'bg-red',desc:'Wastage cost, trends and high-risk prediction by item & location.'},
+    {name:'Promotion Effectiveness Report',icon:'fa-bullhorn',color:'bg-amber',desc:'Campaign ROI, trap detection and post-promotion behavior.'},
+    {name:'Pricing Intelligence Report',icon:'fa-tags',color:'bg-blue',desc:'Elasticity, sensitivity classes and margin impact of price changes.'},
+    {name:'Location Performance Report',icon:'fa-shop',color:'bg-purple',desc:'Comparative KPIs across all 20 restaurant locations.'},
+    {name:'Anomaly Detection Report',icon:'fa-triangle-exclamation',color:'bg-red',desc:'Full log of sales, rating and transaction anomalies.'},
+    {name:'Recommendation Log',icon:'fa-lightbulb',color:'bg-green',desc:'All evidence-based recommendations with priority & status.'},
+    {name:'Spark vs Python Model Comparison',icon:'fa-code-compare',color:'bg-teal',desc:'Dual-pipeline agreement report across 100+ evaluated records.'},
+    {name:'Executive Summary (PDF)',icon:'fa-file-lines',color:'bg-amber',desc:'One-page board-ready summary of all restaurant KPIs.'},
+  ];
+  document.getElementById('reportsGrid').innerHTML = reports.map(r=>`
+    <div class="report-card">
+      <div class="r-icon ${r.color}"><i class="fa-solid ${r.icon}"></i></div>
+      <h4>${r.name}</h4><p>${r.desc}</p>
+      <div class="report-btns">
+        <button onclick="alert('Downloading ${r.name} (CSV)...')"><i class="fa-solid fa-file-csv"></i> CSV</button>
+        <button onclick="alert('Downloading ${r.name} (Excel)...')"><i class="fa-solid fa-file-excel"></i> Excel</button>
+        <button onclick="alert('Downloading ${r.name} (PDF)...')"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderOverviewAlerts(){
+  const alerts = [
+    {icon:'fa-triangle-exclamation', color:'red', text:'Wastage for "Food Prep" category is 23% higher than usual at Riverside Plaza.'},
+    {icon:'fa-box', color:'amber', text:'Chicken Tikka inventory running low — reorder recommended within 24 hours.'},
+    {icon:'fa-arrow-trend-up', color:'green', text:'Weekend sales increased 18% compared to last month across all locations.'},
+    {icon:'fa-code-compare', color:'blue', text:'Spark & Python model agreement dropped to 94.2% — 6 records flagged for review.'},
+  ];
+  document.getElementById('overviewAlerts').innerHTML = alerts.map(a=>`
+    <div style="display:flex; gap:12px; padding:12px 0; border-bottom:1px solid #1a2138;">
+      <div style="width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(${a.color==='red'?'239,68,68':a.color==='amber'?'245,158,11':a.color==='green'?'34,197,94':'59,130,246'},.15); color:var(--${a.color});"><i class="fa-solid ${a.icon}"></i></div>
+      <div style="font-size:13px; padding-top:6px;">${a.text}</div>
+    </div>`).join('');
+}
+
+function renderHeatmap(){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const hours=['00:00','04:00','08:00','12:00','16:00','20:00'];
+  const data = [
+    [10,15,60,80,55,30],[12,18,62,78,58,32],[14,20,65,82,60,35],
+    [15,22,68,85,64,38],[20,28,72,90,80,60],[35,40,55,70,95,92],[30,35,50,60,88,85]
+  ];
+  let html = `<div class="hlabel"></div>` + days.map(d=>`<div class="hday">${d}</div>`).join('');
+  for(let h=0; h<hours.length; h++){
+    html += `<div class="hlabel">${hours[h]}</div>`;
+    for(let d=0; d<days.length; d++){
+      const v = data[d][h];
+      const alpha = v/100;
+      html += `<div class="hcell" style="background:rgba(59,130,246,${0.15+alpha*0.75})">${v}</div>`;
+    }
+  }
+  document.getElementById('heatmapGrid').innerHTML = html;
+}
+
+/* =========================================================================
+   CHARTS
+========================================================================= */
+Chart.defaults.color = '#8892b0';
+Chart.defaults.font.family = "Inter";
+Chart.defaults.borderColor = '#1a2138';
+
+let chartsInited = {};
+function initAllCharts(){
+  initOverviewCharts();
+  initMenuCharts();
+  initCustomerCharts();
+  initPricingCharts();
+  initWastageCharts();
+  initLocationCharts();
+  initForecastCharts();
+  initAnomalyCharts();
+  initPipelineCharts();
+  initWhatIfChart();
+
+  renderTopMenu(); renderMenuTable(); renderCustomerTable(); renderOrdersTable();
+  renderLocationsTable(); renderPromoTable(); renderWastageTable(); renderPricingTable();
+  renderForecastTable(); renderBasketTable(); renderAnomalyFeed(); renderComparisonTable();
+  renderRecommendations(); renderReports(); renderOverviewAlerts(); renderHeatmap();
+}
+
+function initOverviewCharts(){
+  const days = Array.from({length:14},(_,i)=>`May ${i+1}`);
+  const rev = [62,68,64,71,75,80,92,88,84,90,98,102,110,118].map(v=>v*1000);
+  new Chart(document.getElementById('chartSalesTrend'),{
+    type:'line',
+    data:{labels:days, datasets:[
+      {label:'Revenue', data:rev, borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,.12)', fill:true, tension:.4, pointRadius:0, borderWidth:3},
+    ]},
+    options:{plugins:{legend:{display:false}}, scales:{x:{grid:{display:false}}, y:{grid:{color:'#1a2138'}, ticks:{callback:v=>'$'+(v/1000)+'K'}}}}
+  });
+
+  new Chart(document.getElementById('chartChannelMix'),{
+    type:'doughnut',
+    data:{labels:['Dine-in','Takeaway','Delivery App','Website'], datasets:[{data:[48.5,26.7,20.1,4.7], backgroundColor:['#3b82f6','#22c55e','#f59e0b','#a855f7'], borderWidth:0}]},
+    options:{cutout:'70%', plugins:{legend:{position:'bottom', labels:{boxWidth:10,padding:16,font:{size:11}}}}}
+  });
+
+  new Chart(document.getElementById('chartOverviewSeg'),{
+    type:'pie',
+    data:{labels:['High-Value Loyal','Frequent','Promotion-Driven','At-Risk','New','Occasional'],
+      datasets:[{data:[18,24,15,12,20,11], backgroundColor:['#22c55e','#3b82f6','#f59e0b','#ef4444','#a855f7','#06b6d4'], borderWidth:0}]},
+    options:{plugins:{legend:{position:'bottom', labels:{boxWidth:10,padding:12,font:{size:10.5}}}}}
+  });
+}
+
+function initMenuCharts(){
+  const colorMap={'Profit Driver':'#22c55e','Volume Driver':'#3b82f6','Hidden Opportunity':'#a855f7','Low Performer':'#ef4444'};
+  new Chart(document.getElementById('chartMenuQuadrant'),{
+    type:'scatter',
+    data:{datasets:Object.keys(colorMap).map(cls=>({
+      label:cls,
+      data:menuItems.filter(m=>m.cls===cls).map(m=>({x:m.units, y:margin(m)})),
+      backgroundColor:colorMap[cls], pointRadius:7, pointHoverRadius:9
+    }))},
+    options:{
+      scales:{x:{title:{display:true,text:'Units Sold'}, grid:{color:'#1a2138'}}, y:{title:{display:true,text:'Margin %'}, grid:{color:'#1a2138'}}},
+      plugins:{legend:{position:'bottom', labels:{boxWidth:10,font:{size:10.5}}}}
+    }
+  });
+
+  const counts = {'Profit Driver':0,'Volume Driver':0,'Hidden Opportunity':0,'Low Performer':0};
+  menuItems.forEach(m=>counts[m.cls]++);
+  new Chart(document.getElementById('chartMenuClass'),{
+    type:'doughnut',
+    data:{labels:Object.keys(counts), datasets:[{data:Object.values(counts), backgroundColor:Object.keys(counts).map(k=>colorMap[k]), borderWidth:0}]},
+    options:{cutout:'65%', plugins:{legend:{position:'bottom', labels:{boxWidth:10,font:{size:11}}}}}
+  });
+}
+
+function initCustomerCharts(){
+  new Chart(document.getElementById('chartRFM'),{
+    type:'bubble',
+    data:{datasets:[{
+      label:'Customers',
+      data:customers.map((c,i)=>({x:(i*7)%60+2, y:c.orders, r:Math.max(6,c.spend/200)})),
+      backgroundColor:'rgba(59,130,246,.55)'
+    }]},
+    options:{scales:{x:{title:{display:true,text:'Recency (days)'},grid:{color:'#1a2138'}}, y:{title:{display:true,text:'Frequency (orders)'},grid:{color:'#1a2138'}}}, plugins:{legend:{display:false}}}
+  });
+
+  new Chart(document.getElementById('chartCustomerSeg'),{
+    type:'doughnut',
+    data:{labels:['High-Value Loyal','Frequent','Promotion-Driven','At-Risk','New','Occasional'],
+      datasets:[{data:[18,24,15,12,20,11], backgroundColor:['#22c55e','#3b82f6','#f59e0b','#ef4444','#a855f7','#06b6d4'], borderWidth:0}]},
+    options:{cutout:'65%', plugins:{legend:{position:'bottom', labels:{boxWidth:10,font:{size:11}}}}}
+  });
+}
+
+function initPricingCharts(){
+  new Chart(document.getElementById('chartElasticity'),{
+    type:'scatter',
+    data:{datasets:[{label:'Menu Items', data:menuItems.map((m,i)=>({x:(i%2===0?1:-1)*(3+i), y:(i%3===0?-1:1)*(2+i*1.2)})), backgroundColor:'#a855f7', pointRadius:7}]},
+    options:{scales:{x:{title:{display:true,text:'Price Change %'},grid:{color:'#1a2138'}}, y:{title:{display:true,text:'Demand Change %'},grid:{color:'#1a2138'}}}, plugins:{legend:{display:false}}}
+  });
+
+  new Chart(document.getElementById('chartPriceHistory'),{
+    type:'line',
+    data:{labels:['Jan','Feb','Mar','Apr','May','Jun'], datasets:[{label:'Price', data:[19.99,19.99,21.99,21.99,23.5,24.99], borderColor:'#22c55e', backgroundColor:'rgba(34,197,94,.1)', fill:true, tension:.3, borderWidth:3}]},
+    options:{plugins:{legend:{display:false}}, scales:{y:{ticks:{callback:v=>'$'+v}, grid:{color:'#1a2138'}}, x:{grid:{display:false}}}}
+  });
+}
+
+function initWastageCharts(){
+  new Chart(document.getElementById('chartWastageTrend'),{
+    type:'line',
+    data:{labels:Array.from({length:30},(_,i)=>i+1), datasets:[{label:'Wastage Cost',
+      data:Array.from({length:30},(_,i)=>1200+Math.sin(i/3)*300+i*15), borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.1)', fill:true, tension:.4, pointRadius:0, borderWidth:2}]},
+    options:{plugins:{legend:{display:false}}, scales:{y:{ticks:{callback:v=>'$'+v},grid:{color:'#1a2138'}},x:{grid:{display:false}}}}
+  });
+
+  new Chart(document.getElementById('chartWastageCat'),{
+    type:'doughnut',
+    data:{labels:['Food Prep','Leftovers','Overproduction','Spoilage'], datasets:[{data:[39,29,32,10], backgroundColor:['#ef4444','#f59e0b','#a855f7','#3b82f6'], borderWidth:0}]},
+    options:{cutout:'65%', plugins:{legend:{position:'bottom', labels:{boxWidth:10,font:{size:11}}}}}
+  });
+}
+
+function initLocationCharts(){
+  const sorted = [...locations].sort((a,b)=>b.rev-a.rev);
+  new Chart(document.getElementById('chartLocationRevenue'),{
+    type:'bar',
+    data:{labels:sorted.map(l=>l.name), datasets:[{label:'Revenue', data:sorted.map(l=>l.rev), backgroundColor:'#3b82f6', borderRadius:6}]},
+    options:{indexAxis:'y', plugins:{legend:{display:false}}, scales:{x:{ticks:{callback:v=>'$'+(v/1000)+'K'}, grid:{color:'#1a2138'}}, y:{grid:{display:false}}}}
+  });
+}
+
+function initForecastCharts(){
+  const hist = Array.from({length:20},(_,i)=>120+Math.sin(i/2)*20+i*2);
+  const fc = Array.from({length:10},(_,i)=>hist[hist.length-1]+i*4+Math.sin(i)*6);
+  const upper = fc.map(v=>v+15);
+  const lower = fc.map(v=>v-15);
+  const labels = [...Array.from({length:20},(_,i)=>'D-'+(20-i)), ...Array.from({length:10},(_,i)=>'D+'+(i+1))];
+  new Chart(document.getElementById('chartForecast'),{
+    type:'line',
+    data:{labels, datasets:[
+      {label:'Historical Demand', data:[...hist, ...Array(10).fill(null)], borderColor:'#3b82f6', borderWidth:3, pointRadius:0, tension:.4},
+      {label:'Forecast', data:[...Array(19).fill(null), hist[hist.length-1], ...fc], borderColor:'#a855f7', borderDash:[6,4], borderWidth:3, pointRadius:0, tension:.4},
+      {label:'Upper Bound', data:[...Array(19).fill(null), hist[hist.length-1], ...upper], borderColor:'transparent', backgroundColor:'rgba(168,85,247,.08)', fill:'+1', pointRadius:0},
+      {label:'Lower Bound', data:[...Array(19).fill(null), hist[hist.length-1], ...lower], borderColor:'transparent', pointRadius:0},
+    ]},
+    options:{plugins:{legend:{position:'bottom', labels:{boxWidth:10,font:{size:11}, filter:(item)=>!item.text.includes('Bound')}}}, scales:{x:{grid:{display:false}}, y:{grid:{color:'#1a2138'}}}}
+  });
+}
+
+function initAnomalyCharts(){
+  new Chart(document.getElementById('chartAnomalyTrend'),{
+    type:'line',
+    data:{labels:Array.from({length:20},(_,i)=>'D'+(i+1)), datasets:[
+      {label:'Normal Range', data:Array.from({length:20},()=>100), borderColor:'#22c55e', borderDash:[4,4], pointRadius:0, borderWidth:1.5},
+      {label:'Actual Volume', data:[95,102,98,101,110,340,120,105,99,97,60,95,100,98,102,220,101,99,103,97], borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.08)', fill:true, tension:.3, pointRadius:2, borderWidth:2},
+    ]},
+    options:{plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}}, scales:{x:{grid:{display:false}}, y:{grid:{color:'#1a2138'}}}}
+  });
+}
+
+function initPipelineCharts(){
+  new Chart(document.getElementById('chartAgreement'),{
+    type:'doughnut',
+    data:{datasets:[{data:[94.2,5.8], backgroundColor:['#22c55e','#1a2138'], borderWidth:0}]},
+    options:{cutout:'75%', rotation:-90, circumference:180, plugins:{legend:{display:false}}}
+  });
+}
+
+let whatIfChartRef;
+function initWhatIfChart(){
+  whatIfChartRef = new Chart(document.getElementById('chartWhatIf'),{
+    type:'bar',
+    data:{labels:['Revenue','Margin','Demand','Wastage'], datasets:[
+      {label:'Before', data:[100,100,100,100], backgroundColor:'#2a3355', borderRadius:6},
+      {label:'After (Simulated)', data:[108,102,108,101], backgroundColor:'#3b82f6', borderRadius:6},
+    ]},
+    options:{plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}}, scales:{y:{grid:{color:'#1a2138'}},x:{grid:{display:false}}}}
+  });
+}
+
+/* =========================================================================
+   WHAT-IF SIMULATOR LOGIC
+========================================================================= */
+function updateWhatIf(){
+  const price = document.getElementById('sliderPrice').value;
+  const disc = document.getElementById('sliderDiscount').value;
+  const freq = document.getElementById('sliderFreq').value;
+  const prep = document.getElementById('sliderPrep').value;
+  document.getElementById('valPrice').textContent = (price>=0?'+':'')+price+'%';
+  document.getElementById('valDiscount').textContent = disc+'%';
+  document.getElementById('valFreq').textContent = freq+'x / month';
+  document.getElementById('valPrep').textContent = (prep>=0?'+':'')+prep+'%';
+}
+
+function runSimulation(){
+  const price = parseFloat(document.getElementById('sliderPrice').value);
+  const disc = parseFloat(document.getElementById('sliderDiscount').value);
+  const freq = parseFloat(document.getElementById('sliderFreq').value);
+  const prep = parseFloat(document.getElementById('sliderPrep').value);
+
+  // simplistic elasticity-based estimate purely for demo purposes
+  const demandChange = (-price*1.4) + (disc*0.6) + (freq*1.2);
+  const revenueChange = price + demandChange*0.5;
+  const marginChange = price*0.5 - disc*0.35;
+  const wastageChange = prep*0.4 - demandChange*0.15;
+
+  document.getElementById('impactRevenue').textContent = (revenueChange>=0?'+':'') + '$' + Math.round(revenueChange*180).toLocaleString();
+  document.getElementById('impactRevenue').style.color = revenueChange>=0? 'var(--green)':'var(--red)';
+  document.getElementById('impactMargin').textContent = (marginChange>=0?'+':'') + marginChange.toFixed(1) + '%';
+  document.getElementById('impactMargin').style.color = marginChange>=0? 'var(--green)':'var(--red)';
+  document.getElementById('impactDemand').textContent = (demandChange>=0?'+':'') + demandChange.toFixed(1) + '%';
+  document.getElementById('impactDemand').style.color = demandChange>=0? 'var(--green)':'var(--red)';
+  document.getElementById('impactWastage').textContent = (wastageChange>=0?'+':'') + wastageChange.toFixed(1) + '%';
+  document.getElementById('impactWastage').style.color = wastageChange<=0? 'var(--green)':'var(--red)';
+
+  whatIfChartRef.data.datasets[1].data = [
+    100+revenueChange, 100+marginChange, 100+demandChange, 100+wastageChange
+  ];
+  whatIfChartRef.update();
+}
+
+/* Settings tabs (visual only) */
+document.querySelectorAll('.stab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.stab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+}));
+</script>
+</body>
+</html>
